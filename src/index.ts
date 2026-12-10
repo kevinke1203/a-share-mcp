@@ -1,0 +1,205 @@
+#!/usr/bin/env node
+import { realpathSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import {
+  formatEnvelopeForLlm,
+  MashangRadarClient,
+  RadarApiError,
+} from "./client.js";
+import { registerRadarPrompts } from "./prompts.js";
+import { registerRadarTools } from "./tools.js";
+
+export function createRadarMcpServer(client = new MashangRadarClient()): McpServer {
+  const server = new McpServer({
+    name: "mashang-radar",
+    version: "0.1.0",
+  });
+  registerRadarTools(server, client);
+  registerRadarPrompts(server);
+  return server;
+}
+
+async function runCli(args: string[]): Promise<void> {
+  const subcommand = args[0] || "help";
+  const client = new MashangRadarClient();
+
+  const parseFlag = (flag: string): string | undefined => {
+    const idx = args.indexOf(flag);
+    return idx >= 0 && idx + 1 < args.length ? args[idx + 1] : undefined;
+  };
+
+  try {
+    switch (subcommand) {
+      case "overview": {
+        const res = await client.get("/a-share/overview");
+        console.log(formatEnvelopeForLlm("马上雷达 · A股大盘全景", res));
+        return;
+      }
+      case "limit-up": {
+        const res = await client.get("/a-share/limit-up", {
+          historyDays: parseFlag("--days"),
+          firstBoardLimit: parseFlag("--limit"),
+        });
+        console.log(formatEnvelopeForLlm("马上雷达 · 连板天梯与涨停复盘", res));
+        return;
+      }
+      case "sector-flow": {
+        const res = await client.get("/a-share/sector-flow", {
+          period: parseFlag("--period"),
+          limit: parseFlag("--limit"),
+        });
+        console.log(formatEnvelopeForLlm("马上雷达 · 板块主力资金流", res));
+        return;
+      }
+      case "dragon-tiger": {
+        const res = await client.get("/a-share/dragon-tiger", {
+          date: parseFlag("--date"),
+        });
+        console.log(formatEnvelopeForLlm("马上雷达 · 游资与机构龙虎榜", res));
+        return;
+      }
+      case "global": {
+        const market = parseFlag("--market") || "ALL";
+        const res = await client.get("/global/sectors", { market });
+        console.log(formatEnvelopeForLlm(`马上雷达 · 全球产业雷达 (${market})`, res));
+        return;
+      }
+      case "mapping": {
+        const res = await client.get("/cross-market/us-to-ashare", {
+          sector: parseFlag("--sector"),
+          topSectors: parseFlag("--top"),
+        });
+        console.log(formatEnvelopeForLlm("马上雷达 · 美股产业映射 A 股题材", res));
+        return;
+      }
+      case "themes": {
+        const res = await client.get("/themes/ranking", {
+          keyword: parseFlag("--keyword"),
+          sortBy: parseFlag("--sort") || "changePercent",
+          sortOrder: parseFlag("--order") || "desc",
+          limit: parseFlag("--limit") || "15",
+        });
+        console.log(formatEnvelopeForLlm("马上雷达 · A股热门题材榜", res));
+        return;
+      }
+      case "briefing": {
+        const res = await client.get("/briefing/latest", {
+          newsLimit: parseFlag("--limit") || "12",
+        });
+        console.log(formatEnvelopeForLlm("马上雷达 · 每日早报与全球快讯", res));
+        return;
+      }
+      case "calendar": {
+        const res = await client.get("/calendar", {
+          startDate: parseFlag("--start"),
+          endDate: parseFlag("--end"),
+          minImportance: parseFlag("--importance") || "2",
+          limit: parseFlag("--limit") || "40",
+        });
+        console.log(formatEnvelopeForLlm("马上雷达 · 全球财经日历与财报计划", res));
+        return;
+      }
+      case "futures-gold": {
+        const res = await client.get("/commodities/futures-and-gold", {
+          exchange: parseFlag("--exchange") || "ALL",
+          keyword: parseFlag("--keyword"),
+          includeGold: parseFlag("--no-gold") ? "false" : "true",
+        });
+        console.log(formatEnvelopeForLlm("马上雷达 · 国内期货与实时金价", res));
+        return;
+      }
+      case "sector-trend": {
+        const res = await client.get("/a-share/sector-flow-trend", {
+          sector: parseFlag("--sector"),
+          category: parseFlag("--category"),
+          days: parseFlag("--days") || "10",
+          tradeDate: parseFlag("--date"),
+        });
+        console.log(formatEnvelopeForLlm("马上雷达 · 板块多日连续资金趋势", res));
+        return;
+      }
+      case "strong-stocks": {
+        const res = await client.get("/a-share/strong-stocks", {
+          code: parseFlag("--code"),
+          tradeDate: parseFlag("--date"),
+          poolLimit: parseFlag("--limit") || "20",
+        });
+        console.log(formatEnvelopeForLlm("马上雷达 · 强势股池与封板时间轴", res));
+        return;
+      }
+      case "lookup": {
+        const query = parseFlag("--query") || args[1];
+        const res = await client.get("/themes/lookup", { query });
+        console.log(formatEnvelopeForLlm("马上雷达 · 个股与板块题材穿透", res));
+        return;
+      }
+      case "atlas": {
+        const theme = parseFlag("--theme") || args[1];
+        const res = await client.get("/themes/atlas", { theme });
+        console.log(formatEnvelopeForLlm("马上雷达 · 题材上下游产业链图谱", res));
+        return;
+      }
+      default: {
+        console.log(
+          [
+            "马上雷达 CLI & MCP Server (mashang-radar-mcp)",
+            "",
+            "用法：",
+            "  mashang-radar-mcp                         启动标准 MCP Server (stdio)",
+            "  mashang-radar-mcp cli overview            A股大盘与情绪速览",
+            "  mashang-radar-mcp cli limit-up            A股连板天梯与涨停突破",
+            "  mashang-radar-mcp cli strong-stocks       A股强势股池与个股封板/炸板时间轴 (--code 300308)",
+            "  mashang-radar-mcp cli sector-flow         A股板块即时主力资金雷达",
+            "  mashang-radar-mcp cli sector-trend        板块多日连续资金趋势 (--sector 半导体 --days 10)",
+            "  mashang-radar-mcp cli dragon-tiger        知名游资与机构龙虎榜 (--date YYYY-MM-DD)",
+            "  mashang-radar-mcp cli global              全球跨市场产业雷达 (--market ALL|US|KR|METAL|MACRO)",
+            "  mashang-radar-mcp cli futures-gold        国内主力期货与实时金价 (--exchange ALL --keyword 碳酸锂)",
+            "  mashang-radar-mcp cli mapping             美股产业异动映射 A 股题材 (--sector 关键词 --top 5)",
+            "  mashang-radar-mcp cli themes              A股题材涨幅榜与搜索 (--keyword 关键词)",
+            "  mashang-radar-mcp cli lookup              个股反查题材 & 板块题材穿透 (--query 中际旭创)",
+            "  mashang-radar-mcp cli atlas               【会员】题材完整产业链上下游拆解 (--theme 光模块)",
+            "  mashang-radar-mcp cli calendar            全球宏观财经日历与A股财报计划 (--start YYYY-MM-DD)",
+            "  mashang-radar-mcp cli briefing            每日盘前早报与全球快讯",
+            "",
+            "免费领取 API Key：微信搜索打开「马上雷达」小程序 → 我的 → AI 盯盘接入（API Key）",
+          ].join("\n")
+        );
+      }
+    }
+  } catch (err) {
+    const msg = err instanceof RadarApiError ? err.message : String(err);
+    console.error(msg);
+    process.exitCode = 1;
+  }
+}
+
+async function main(): Promise<void> {
+  const args = process.argv.slice(2);
+  if (args[0] === "cli" || args[0] === "--help" || args[0] === "-h") {
+    await runCli(args[0] === "cli" ? args.slice(1) : ["help"]);
+    return;
+  }
+
+  const server = createRadarMcpServer();
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+}
+
+function checkIsDirectRun(): boolean {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(entry)).href;
+  } catch {
+    return false;
+  }
+}
+
+if (checkIsDirectRun()) {
+  main().catch((error) => {
+    console.error("Fatal error starting mashang-radar-mcp:", error);
+    process.exit(1);
+  });
+}

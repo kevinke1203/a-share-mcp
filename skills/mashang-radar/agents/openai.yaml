@@ -1,0 +1,4 @@
+interface:
+  display_name: "马上雷达行情复盘"
+  short_description: "查询 A 股连板天梯、板块资金、游资龙虎榜及美股跨市场产业题材映射"
+  default_prompt: "使用 $mashang-radar 帮我结合隔夜美股产业异动和今日早报，梳理今天最值得关注的 A 股映射题材与主线板块。"

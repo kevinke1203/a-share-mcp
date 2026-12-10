@@ -1,0 +1,34 @@
+name: Daily Global Industry Poster
+
+on:
+  schedule:
+    # 每个交易日北京时间 07:30 (UTC 23:30) 自动拉取最新美股收盘产业热力海报到仓库
+    - cron: "30 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-poster:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest Mashang Radar US industry poster
+        run: |
+          mkdir -p assets
+          curl -fsSL "https://www.mashangoffer.com/api/market/industry-poster.png?market=US" -o assets/us-industry-poster.png
+
+      - name: Commit updated poster if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/us-industry-poster.png
+          if git diff --staged --quiet; then
+            echo "Poster unchanged."
+          else
+            git commit -m "chore: update daily global industry market poster"
+            git push
+          fi

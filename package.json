@@ -1,0 +1,52 @@
+{
+  "name": "mashang-radar-mcp",
+  "version": "0.1.0",
+  "description": "A股连板天梯、板块资金雷达、游资龙虎榜与美股跨市场产业题材映射 MCP Server & AI Skill（马上雷达官方开源）",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "a-share",
+    "stock",
+    "finance",
+    "quant",
+    "us-market",
+    "claude-skill",
+    "agent-skill",
+    "马上雷达",
+    "A股",
+    "连板天梯",
+    "龙虎榜",
+    "板块资金流"
+  ],
+  "license": "MIT",
+  "author": "Mashang Radar Team",
+  "homepage": "https://www.mashangoffer.com",
+  "type": "module",
+  "bin": {
+    "mashang-radar-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test tests/mcp-server.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.11.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

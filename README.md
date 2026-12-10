@@ -1,6 +1,7 @@
 # 🔥 A-Share MCP & AI Skill（A股短线复盘与全球产业映射 MCP 插件 · 马上雷达开源）
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-kevinke1203%2Fa--share--mcp-181717?logo=github)](https://github.com/kevinke1203/a-share-mcp)
+[![npm version](https://img.shields.io/npm/v/a-share-radar-mcp?logo=npm&color=cb3837)](https://www.npmjs.com/package/a-share-radar-mcp)
 [![GitHub Stars](https://img.shields.io/github/stars/kevinke1203/a-share-mcp?style=flat&logo=github&color=f59e0b)](https://github.com/kevinke1203/a-share-mcp/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-blue)](https://modelcontextprotocol.io)
@@ -40,12 +41,12 @@
 <table>
   <tr>
     <td align="center" width="320">
-      <img src="./assets/miniprogram-qrcode.png" alt="马上雷达微信小程序码" width="200" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/miniprogram-qrcode.png" alt="马上雷达微信小程序码" width="200" /><br />
       <b>📱「马上雷达」微信小程序</b><br />
       <sub>扫码直达「我的」页免费领取专属 API Key<br />解锁实时分时看盘与完整上下游产业链图谱</sub>
     </td>
     <td align="center" width="320">
-      <img src="./assets/official-account-qrcode.jpg" alt="马上雷达微信公众号二维码" width="200" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/official-account-qrcode.jpg" alt="马上雷达微信公众号二维码" width="200" /><br />
       <b>📰「马上雷达」微信公众号</b><br />
       <sub>扫码关注获取每日盘前跨市场映射早报<br />A 股核心题材异动梳理与新特性更新</sub>
     </td>
@@ -62,44 +63,44 @@
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/08-daily-market-briefing.jpg" alt="全维市场复盘聚合报告" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/08-daily-market-briefing.jpg" alt="全维市场复盘聚合报告" width="185" /><br />
       <b>🧩 一键全维市场复盘</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_full_market_review</code></a><br />1次调用拉齐快照/热力矩阵/资金/日程</sub>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/01-us-to-ashare-mapping.jpg" alt="美股细分产业映射A股题材" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/01-us-to-ashare-mapping.jpg" alt="美股细分产业映射A股题材" width="185" /><br />
       <b>🌎 美股四时段 & 题材映射</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_us_to_ashare_mapping</code></a><br />含 <a href="#mcp-tools"><code>get_us_session_and_intraday</code></a></sub>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/02-a-share-overview.jpg" alt="市场情绪仪表盘与量能分时预测" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/02-a-share-overview.jpg" alt="市场情绪仪表盘与量能分时预测" width="185" /><br />
       <b>🌡️ 情绪仪表盘 & 量能预测</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_a_share_overview</code></a><br />盘中实时预测全天放缩量与情绪分</sub>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/03-limit-up-ladder.jpg" alt="盘中涨停表现与连板晋级率" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/03-limit-up-ladder.jpg" alt="盘中涨停表现与连板晋级率" width="185" /><br />
       <b>🚀 涨停表现 & 连板晋级率</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_limit_up_ladder</code></a><br />首板至高标晋级梯队与炸板率统计</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/04-sector-fund-flow.jpg" alt="板块主力资金实时雷达" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/04-sector-fund-flow.jpg" alt="板块主力资金实时雷达" width="185" /><br />
       <b>💰 板块主力资金实时雷达</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_sector_fund_flow</code></a><br />主力/小单即时净流入流出排行榜</sub>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/05-dragon-tiger-board.jpg" alt="知名游资席位龙虎榜明细" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/05-dragon-tiger-board.jpg" alt="知名游资席位龙虎榜明细" width="185" /><br />
       <b>🐉 知名游资席位龙虎榜</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_dragon_tiger_board</code></a><br />章盟主/作手新一/机构净买卖追踪</sub>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/06-search-hot-themes.jpg" alt="A股实时热门题材涨幅榜" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/06-search-hot-themes.jpg" alt="A股实时热门题材涨幅榜" width="185" /><br />
       <b>🔥 热门题材榜 & 多维筛选</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>search_hot_themes</code></a><br />按大类/连涨天数/涨跌幅筛选代表股</sub>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/07-theme-supply-chain-atlas.jpg" alt="上下游产业链图谱与核心逻辑" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/07-theme-supply-chain-atlas.jpg" alt="上下游产业链图谱与核心逻辑" width="185" /><br />
       <b>👑 上下游产业链图谱拆解</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_theme_supply_chain_atlas</code></a><br />雷达会员专享：环节细分与核心逻辑</sub>
     </td>
@@ -114,44 +115,44 @@
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/14-economic-calendar.jpg" alt="盘中五档资金回放与关键拐点时间轴" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/14-economic-calendar.jpg" alt="盘中五档资金回放与关键拐点时间轴" width="185" /><br />
       <b>⏱️ 盘中资金回放 & 拐点时间轴</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_intraday_flow_replay</code></a><br />回放任意时刻五档资金与翻红拐点</sub>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/15-finance-news-search.jpg" alt="7x24全球财经快讯星级检索" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/15-finance-news-search.jpg" alt="7x24全球财经快讯星级检索" width="185" /><br />
       <b>📡 7×24 快讯星级检索 & 早报</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>search_finance_news</code></a><br />含 <a href="#mcp-tools"><code>get_daily_market_briefing</code></a></sub>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/09-sector-flow-trend.jpg" alt="板块连续多日资金趋势" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/09-sector-flow-trend.jpg" alt="板块连续多日资金趋势" width="185" /><br />
       <b>📈 板块多日资金趋势（1/3/5/10日）</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_sector_flow_trend</code></a><br />识别板块是持续吸金还是边拉边撤</sub>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/10-strong-stock-limit-events.jpg" alt="连板高度分布与强势股池" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/10-strong-stock-limit-events.jpg" alt="连板高度分布与强势股池" width="185" /><br />
       <b>⚡ 连板高度分布 & 封炸板时间轴</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_strong_stock_and_limit_events</code></a><br />强势股池筛选与个股分钟级封板事件</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/11-lookup-stock-sector-themes.jpg" alt="东财板块与细分题材双向穿透" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/11-lookup-stock-sector-themes.jpg" alt="东财板块与细分题材双向穿透" width="185" /><br />
       <b>🔍 板块 ↔ 细分题材双向穿透</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>lookup_stock_and_sector_themes</code></a><br />个股反查题材与东财板块下钻子方向</sub>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/12-global-sector-radar.jpg" alt="日韩半导体与全球产业行情" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/12-global-sector-radar.jpg" alt="日韩半导体与全球产业行情" width="185" /><br />
       <b>🌏 日韩半导体/存储/全球产业</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_global_sector_radar</code></a><br />日韩核心产业、金属产业与全球宏观</sub>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/13-domestic-futures-and-gold.jpg" alt="实时黄金金店报价与国内主力期货" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/13-domestic-futures-and-gold.jpg" alt="实时黄金金店报价与国内主力期货" width="185" /><br />
       <b>🥇 实时金价/金店报价 & 主力期货</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_domestic_futures_and_gold</code></a><br />国内外金价、品牌金店与六大期交所</sub>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/screenshots/16-earnings-calendar.jpg" alt="全球重磅宏观日程与A股财报披露日历" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/16-earnings-calendar.jpg" alt="全球重磅宏观日程与A股财报披露日历" width="185" /><br />
       <b>📅 宏观财经日程 & A 股财报日历</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_economic_calendar</code></a><br />美联储/CPI 重磅日程与公司财报计划</sub>
     </td>
@@ -179,28 +180,28 @@
 直接把下面这段话复制粘贴给 **WorkBuddy / Cursor Agent / Claude Code / OpenClaw / Windsurf / Cline**，AI 会自动帮你写好配置并测试连通性（在「马上雷达」小程序领 Key 页面点击主按钮可自动嵌入你的真实密钥）：
 
 ```text
-请帮我安装并配置「马上雷达」A股与跨市场财经行情 MCP Server（GitHub 仓库：https://github.com/kevinke1203/a-share-mcp）：
+请帮我安装并配置「马上雷达」A股与跨市场财经行情 MCP Server（npm 包：a-share-radar-mcp，GitHub：https://github.com/kevinke1203/a-share-mcp）：
 1. 在当前客户端的 MCP 配置（mcpServers）中新增 "a-share-mcp"：
    - command: "npx"
-   - args: ["-y", "github:kevinke1203/a-share-mcp"]
+   - args: ["-y", "a-share-radar-mcp"]
    - env: { "MASHANG_RADAR_API_KEY": "msr_live_替换为你在马上雷达小程序免费领取的密钥" }
 2. 如果当前环境支持 Claude Code CLI，可直接运行：
-   claude mcp add a-share-mcp -e MASHANG_RADAR_API_KEY=msr_live_你的密钥 -- npx -y github:kevinke1203/a-share-mcp
-3. 配置完成后，请调用 get_us_to_ashare_mapping 或 get_a_share_overview 验证连通性，并汇报今日核心行情。
+   claude mcp add a-share-mcp -e MASHANG_RADAR_API_KEY=msr_live_你的密钥 -- npx -y a-share-radar-mcp
+3. 配置完成后，请调用 get_full_market_review 或 get_us_to_ashare_mapping 验证连通性，并汇报今日核心行情。
 ```
 
 ---
 
 ### 方式一：手动配置 MCP Server（WorkBuddy / Claude Desktop / Cursor / Cherry Studio / Windsurf）
 
-确保本机已安装 `Node.js >= 18`，将以下配置粘贴到客户端的 `mcpServers` 配置文件中（直接通过 GitHub 官方 `npx` 零克隆一键运行）：
+确保本机已安装 `Node.js >= 18`，将以下配置粘贴到客户端的 `mcpServers` 配置文件中（通过 npm 官方源 / 国内淘宝镜像极速拉取运行）：
 
 ```json
 {
   "mcpServers": {
     "a-share-mcp": {
       "command": "npx",
-      "args": ["-y", "github:kevinke1203/a-share-mcp"],
+      "args": ["-y", "a-share-radar-mcp"],
       "env": {
         "MASHANG_RADAR_API_KEY": "msr_live_在马上雷达小程序免费领取的密钥"
       }
@@ -209,11 +210,11 @@
 }
 ```
 
-> 若已安装 npm 包 `a-share-radar-mcp`，也可将 `args` 设为 `["-y", "a-share-radar-mcp"]`。
+> 也可直接从 GitHub 仓库拉取最新主干版本：将 `args` 设为 `["-y", "github:kevinke1203/a-share-mcp"]`。
 
 #### Claude Code 一键添加 MCP
 ```bash
-claude mcp add a-share-mcp -e MASHANG_RADAR_API_KEY=msr_live_你的密钥 -- npx -y github:kevinke1203/a-share-mcp
+claude mcp add a-share-mcp -e MASHANG_RADAR_API_KEY=msr_live_你的密钥 -- npx -y a-share-radar-mcp
 ```
 
 ---
@@ -272,18 +273,18 @@ export MASHANG_RADAR_API_KEY="msr_live_你的密钥"
 
 ```bash
 # 一键获取今日 A 股全维市场复盘聚合报告
-npx -y github:kevinke1203/a-share-mcp cli market-review --days 5
+npx -y a-share-radar-mcp cli market-review --days 5
 
 # 回放盘中 10:30 的行业五档资金截面与全天资金拐点时间轴
-npx -y github:kevinke1203/a-share-mcp cli intraday-flow --at 10:30 --metric main
+npx -y a-share-radar-mcp cli intraday-flow --at 10:30 --metric main
 
 # 查看美股夜盘异动产业 & 美股→A股题材映射
-npx -y github:kevinke1203/a-share-mcp cli us-sessions --session OVERNIGHT --sector 光通信
-npx -y github:kevinke1203/a-share-mcp cli mapping --top 5
+npx -y a-share-radar-mcp cli us-sessions --session OVERNIGHT --sector 光通信
+npx -y a-share-radar-mcp cli mapping --top 5
 
 # 检索 4 星以上重磅财经快讯 & 热门题材
-npx -y github:kevinke1203/a-share-mcp cli news --importance 4 --keyword 算力
-npx -y github:kevinke1203/a-share-mcp cli themes --keyword 存储 --sort streakDays
+npx -y a-share-radar-mcp cli news --importance 4 --keyword 算力
+npx -y a-share-radar-mcp cli themes --keyword 存储 --sort streakDays
 ```
 
 ---

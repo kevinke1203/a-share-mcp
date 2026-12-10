@@ -53,7 +53,7 @@
 </table>
 </div>
 
-### 📊 「马上雷达」小程序实盘看板预览（14 大 MCP 工具 1:1 同源映射）
+### 📊 「马上雷达」小程序实盘看板预览（18 大 MCP 工具同源映射）
 
 > AI 通过本仓库 MCP / Skill 拿到的每一项结构化数据，均与下方「马上雷达」小程序实时看板**同源同步**（点击截图可放大细节，点击工具名可跳转查看参数说明）：
 
@@ -62,9 +62,14 @@
 <table>
   <tr>
     <td align="center" width="25%">
+      <img src="./assets/screenshots/08-daily-market-briefing.jpg" alt="全维市场复盘聚合报告" width="185" /><br />
+      <b>🧩 一键全维市场复盘</b><br />
+      <sub>映射工具：<a href="#mcp-tools"><code>get_full_market_review</code></a><br />1次调用拉齐快照/热力矩阵/资金/日程</sub>
+    </td>
+    <td align="center" width="25%">
       <img src="./assets/screenshots/01-us-to-ashare-mapping.jpg" alt="美股细分产业映射A股题材" width="185" /><br />
-      <b>🌎 美股产业强度 & 弹幕</b><br />
-      <sub>映射工具：<a href="#mcp-tools"><code>get_us_to_ashare_mapping</code></a><br />跨市场捕捉隔夜美股异动映射题材</sub>
+      <b>🌎 美股四时段 & 题材映射</b><br />
+      <sub>映射工具：<a href="#mcp-tools"><code>get_us_to_ashare_mapping</code></a><br />含 <a href="#mcp-tools"><code>get_us_session_and_intraday</code></a></sub>
     </td>
     <td align="center" width="25%">
       <img src="./assets/screenshots/02-a-share-overview.jpg" alt="市场情绪仪表盘与量能分时预测" width="185" /><br />
@@ -76,13 +81,13 @@
       <b>🚀 涨停表现 & 连板晋级率</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_limit_up_ladder</code></a><br />首板至高标晋级梯队与炸板率统计</sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="25%">
       <img src="./assets/screenshots/04-sector-fund-flow.jpg" alt="板块主力资金实时雷达" width="185" /><br />
       <b>💰 板块主力资金实时雷达</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_sector_fund_flow</code></a><br />主力/小单即时净流入流出排行榜</sub>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="25%">
       <img src="./assets/screenshots/05-dragon-tiger-board.jpg" alt="知名游资席位龙虎榜明细" width="185" /><br />
       <b>🐉 知名游资席位龙虎榜</b><br />
@@ -90,60 +95,65 @@
     </td>
     <td align="center" width="25%">
       <img src="./assets/screenshots/06-search-hot-themes.jpg" alt="A股实时热门题材涨幅榜" width="185" /><br />
-      <b>🔥 实时热门题材涨幅榜</b><br />
-      <sub>映射工具：<a href="#mcp-tools"><code>search_hot_themes</code></a><br />细分题材连涨天数与领涨代表企业</sub>
+      <b>🔥 热门题材榜 & 多维筛选</b><br />
+      <sub>映射工具：<a href="#mcp-tools"><code>search_hot_themes</code></a><br />按大类/连涨天数/涨跌幅筛选代表股</sub>
     </td>
     <td align="center" width="25%">
       <img src="./assets/screenshots/07-theme-supply-chain-atlas.jpg" alt="上下游产业链图谱与核心逻辑" width="185" /><br />
       <b>👑 上下游产业链图谱拆解</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_theme_supply_chain_atlas</code></a><br />雷达会员专享：环节细分与核心逻辑</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="./assets/screenshots/08-daily-market-briefing.jpg" alt="全维盘后复盘与四星五星热点快讯" width="185" /><br />
-      <b>📰 全维复盘 & 高星级快讯</b><br />
-      <sub>映射工具：<a href="#mcp-tools"><code>get_daily_market_briefing</code></a><br />盘前精选早报与 7x24 重磅快讯</sub>
-    </td>
   </tr>
 </table>
 </div>
 
 <details>
-<summary><b>👉 点击展开第二层：其余 6 大进阶工具 1:1 实盘看板（多日资金趋势 / 连板高度池 / 板块题材穿透 / 日韩产业 / 黄金期货 / 宏观财报日历）</b></summary>
+<summary><b>👉 点击展开第二层：其余 8 大进阶工具实盘看板（盘中分时资金回放 / 7×24 星级快讯检索 / 多日资金趋势 / 连板高度池 / 题材穿透 / 日韩产业 / 黄金期货 / 宏观财报日历）</b></summary>
 <br />
 <div align="center">
 <table>
   <tr>
-    <td align="center" width="33%">
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/14-economic-calendar.jpg" alt="盘中五档资金回放与关键拐点时间轴" width="185" /><br />
+      <b>⏱️ 盘中资金回放 & 拐点时间轴</b><br />
+      <sub>映射工具：<a href="#mcp-tools"><code>get_intraday_flow_replay</code></a><br />回放任意时刻五档资金与翻红拐点</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/15-finance-news-search.jpg" alt="7x24全球财经快讯星级检索" width="185" /><br />
+      <b>📡 7×24 快讯星级检索 & 早报</b><br />
+      <sub>映射工具：<a href="#mcp-tools"><code>search_finance_news</code></a><br />含 <a href="#mcp-tools"><code>get_daily_market_briefing</code></a></sub>
+    </td>
+    <td align="center" width="25%">
       <img src="./assets/screenshots/09-sector-flow-trend.jpg" alt="板块连续多日资金趋势" width="185" /><br />
       <b>📈 板块多日资金趋势（1/3/5/10日）</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_sector_flow_trend</code></a><br />识别板块是持续吸金还是边拉边撤</sub>
     </td>
-    <td align="center" width="33%">
+    <td align="center" width="25%">
       <img src="./assets/screenshots/10-strong-stock-limit-events.jpg" alt="连板高度分布与强势股池" width="185" /><br />
       <b>⚡ 连板高度分布 & 封炸板时间轴</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_strong_stock_and_limit_events</code></a><br />强势股池筛选与个股分钟级封板事件</sub>
     </td>
-    <td align="center" width="33%">
+  </tr>
+  <tr>
+    <td align="center" width="25%">
       <img src="./assets/screenshots/11-lookup-stock-sector-themes.jpg" alt="东财板块与细分题材双向穿透" width="185" /><br />
       <b>🔍 板块 ↔ 细分题材双向穿透</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>lookup_stock_and_sector_themes</code></a><br />个股反查题材与东财板块下钻子方向</sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
+    <td align="center" width="25%">
       <img src="./assets/screenshots/12-global-sector-radar.jpg" alt="日韩半导体与全球产业行情" width="185" /><br />
       <b>🌏 日韩半导体/存储/全球产业</b><br />
-      <sub>映射工具：<a href="#mcp-tools"><code>get_global_sector_radar</code></a><br />美股夜盘盘前、日韩产业与全球宏观</sub>
+      <sub>映射工具：<a href="#mcp-tools"><code>get_global_sector_radar</code></a><br />日韩核心产业、金属产业与全球宏观</sub>
     </td>
-    <td align="center" width="33%">
+    <td align="center" width="25%">
       <img src="./assets/screenshots/13-domestic-futures-and-gold.jpg" alt="实时黄金金店报价与国内主力期货" width="185" /><br />
       <b>🥇 实时金价/金店报价 & 主力期货</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_domestic_futures_and_gold</code></a><br />国内外金价、品牌金店与六大期交所</sub>
     </td>
-    <td align="center" width="33%">
-      <img src="./assets/screenshots/14-economic-calendar.jpg" alt="盘中关键时间轴与全球宏观财报日历" width="185" /><br />
-      <b>📅 盘中时间轴 & 宏观财报日历</b><br />
-      <sub>映射工具：<a href="#mcp-tools"><code>get_economic_calendar</code></a><br />美联储/CPI 重磅日程与 A 股财报计划</sub>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/16-earnings-calendar.jpg" alt="全球重磅宏观日程与A股财报披露日历" width="185" /><br />
+      <b>📅 宏观财经日程 & A 股财报日历</b><br />
+      <sub>映射工具：<a href="#mcp-tools"><code>get_economic_calendar</code></a><br />美联储/CPI 重磅日程与公司财报计划</sub>
     </td>
   </tr>
 </table>
@@ -226,11 +236,14 @@ export MASHANG_RADAR_API_KEY="msr_live_你的密钥"
 
 <a id="mcp-tools"></a>
 
-## 🛠️ 内置 14 大财经行情工具 (MCP Tools)
+## 🛠️ 内置 18 大财经行情工具 (MCP Tools)
 
 | 工具名称 | 核心能力说明 | 典型提问示例 |
 | :--- | :--- | :--- |
+| `get_full_market_review` | **【复盘王牌】** 1次调用聚合指数涨跌比、近15日量能、4~5星热点快讯、连板梯队、5日行业热力矩阵、多周期资金、盘中拐点时间轴、龙虎榜原因聚合及下一交易日宏观日程 | *“帮我一键生成今日 A 股全维复盘报告”* |
+| `get_intraday_flow_replay` | **【盘中回放】** 回放任意时刻（如 `10:30`）行业/概念五档资金（主力/超大单/大单/中单/小单）排行，并提取全天量能与主力翻红/翻绿关键拐点时间轴 | *“今天上午 10:30 跳水时哪些板块主力在流出？全天资金拐点在几点？”* |
 | `get_us_to_ashare_mapping` | **【跨市场王牌】** 自动提取美股异动产业并关联 A 股题材实时涨跌幅、主力资金与代表股 | *“昨晚美股哪些产业大涨？对应今天 A 股哪些题材？”* |
+| `get_us_session_and_intraday` | **【美股四时段】** 精准切换美股 夜盘(`OVERNIGHT`)/盘前(`PRE_OPEN`)/盘中(`TRADING`)/盘后(`AFTER_HOURS`) 独立看板，并查看特定产业 5 分钟级日内高低点走势 | *“看看现在美股夜盘哪些产业在拉升？光通信日内高低点如何？”* |
 | `get_theme_supply_chain_atlas` | **【雷达会员高阶】** 单题材完整上下游产业链图谱（上游/中游/下游细分节点、逻辑与全部关联企业行情） | *“帮我完整拆解 CPO光模块 的上下游产业链环节和核心公司”* |
 | `get_a_share_overview` | A 股上证/创业板指、涨跌家数、两市成交额与放缩量预测、市场情绪分、融资余额趋势 | *“今天大盘情绪多少分？相比昨天放量还是缩量？”* |
 | `get_limit_up_ladder` | 连板天梯各梯队晋级股、最高板、炸板/跌停统计、突破60日/历史新高股、连板高度周期 | *“梳理今天连板天梯晋级情况和短线情绪周期阶段”* |
@@ -238,12 +251,13 @@ export MASHANG_RADAR_API_KEY="msr_live_你的密钥"
 | `get_sector_fund_flow` | 东方财富主力/小单板块即时资金雷达 + 同花顺行业资金流榜单 | *“今天主力资金净流入和净流出最多的板块分别是谁？”* |
 | `get_sector_flow_trend` | 板块连续多日主力/超大单/小单资金趋势与历史日度截面（支持中文板块名模糊匹配） | *“半导体板块最近 10 个交易日是持续吸金还是边拉边撤？”* |
 | `get_dragon_tiger_board` | 知名游资席位（章盟主/陈小群/呼家楼等）与机构龙虎榜净买卖汇总 | *“看看今天游资和机构龙虎榜都在抢筹哪些票？”* |
-| `get_global_sector_radar` | 美股细分产业（含夜盘/盘前/盘后状态与连涨天数）、日韩产业、有色金属与全球宏观 | *“现在美股夜盘/盘前以及日韩半导体产业表现如何？”* |
+| `get_global_sector_radar` | 美股细分产业、日韩核心产业、有色/贵金属产业与全球宏观恐慌/美债/汇率指标 | *“现在日韩半导体产业、有色金属和全球宏观指标表现如何？”* |
 | `get_domestic_futures_and_gold` | 国内六大期交所主力合约（沪金/沪铜/碳酸锂/原油/股指/国债等）与国内外黄金/金店实时金价 | *“国内碳酸锂、沪铜期货和今日实时黄金报价走势如何？”* |
-| `search_hot_themes` | A 股热门题材涨幅榜、连涨榜及题材/公司关键词搜索（含前3家代表企业摘要） | *“搜一下光模块或核电相关题材今天的涨幅和代表股”* |
+| `search_hot_themes` | A 股热门题材涨幅榜、连涨榜，支持按题材大类（`category`）、专题筛选器（`filter`）及关键词多维检索 | *“按连涨天数筛选科技类热门题材并列出代表股”* |
 | `lookup_stock_and_sector_themes` | 个股代码/名称反查归属题材 + 东财板块↔马上雷达细分题材双向穿透 | *“中际旭创归属哪些细分题材？光学光电子对应哪些子方向？”* |
+| `search_finance_news` | 7×24 全球财经快讯按星级重要度（如仅看 4~5 星重磅）与多关键词精准检索 | *“搜一下今天 4 星以上关于算力、关税或英伟达的重磅快讯”* |
 | `get_economic_calendar` | 全球重磅宏观财经日历（CPI/非农/美联储）与 A 股财报披露计划（需免费/会员 API Key） | *“未来一周有哪些重磅宏观数据公布和核心公司财报披露？”* |
-| `get_daily_market_briefing` | 每日盘前精选早报 + 全球 7x24 实时重要财经快讯 | *“给我汇总今天盘前早报和最新财经快讯重点”* |
+| `get_daily_market_briefing` | 每日盘前精选早报 + 全球最新实时财经快讯摘要 | *“给我汇总今天盘前早报和最新财经快讯重点”* |
 
 同时内置 3 个一键工作流模板（MCP Prompts）：
 - `/pre-market-plan`：**盘前全球映射与今日 A 股盯盘计划**
@@ -257,14 +271,19 @@ export MASHANG_RADAR_API_KEY="msr_live_你的密钥"
 除了接入 AI 客户端，你也可以直接在终端把它当作极简命令行看盘工具使用：
 
 ```bash
-# 查看美股异动产业 → A股题材映射
+# 一键获取今日 A 股全维市场复盘聚合报告
+npx -y github:kevinke1203/a-share-mcp cli market-review --days 5
+
+# 回放盘中 10:30 的行业五档资金截面与全天资金拐点时间轴
+npx -y github:kevinke1203/a-share-mcp cli intraday-flow --at 10:30 --metric main
+
+# 查看美股夜盘异动产业 & 美股→A股题材映射
+npx -y github:kevinke1203/a-share-mcp cli us-sessions --session OVERNIGHT --sector 光通信
 npx -y github:kevinke1203/a-share-mcp cli mapping --top 5
 
-# 查看今日连板天梯
-npx -y github:kevinke1203/a-share-mcp cli limit-up
-
-# 搜索热门题材
-npx -y github:kevinke1203/a-share-mcp cli themes --keyword 存储
+# 检索 4 星以上重磅财经快讯 & 热门题材
+npx -y github:kevinke1203/a-share-mcp cli news --importance 4 --keyword 算力
+npx -y github:kevinke1203/a-share-mcp cli themes --keyword 存储 --sort streakDays
 ```
 
 ---

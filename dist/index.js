@@ -69,11 +69,49 @@ async function runCli(args) {
             case "themes": {
                 const res = await client.get("/themes/ranking", {
                     keyword: parseFlag("--keyword"),
+                    category: parseFlag("--category"),
+                    filter: parseFlag("--filter"),
                     sortBy: parseFlag("--sort") || "changePercent",
                     sortOrder: parseFlag("--order") || "desc",
                     limit: parseFlag("--limit") || "15",
                 });
                 console.log(formatEnvelopeForLlm("马上雷达 · A股热门题材榜", res));
+                return;
+            }
+            case "market-review": {
+                const res = await client.get("/a-share/market-review", {
+                    industryPeriod: parseFlag("--period") || "INSTANT",
+                    dailyDays: parseFlag("--days") || "5",
+                });
+                console.log(formatEnvelopeForLlm("马上雷达 · 全维市场复盘聚合报告", res));
+                return;
+            }
+            case "intraday-flow": {
+                const res = await client.get("/a-share/intraday-flow", {
+                    at: parseFlag("--at"),
+                    category: parseFlag("--category") || "INDUSTRY",
+                    metric: parseFlag("--metric") || "main",
+                    limit: parseFlag("--limit") || "10",
+                });
+                console.log(formatEnvelopeForLlm("马上雷达 · 盘中五档资金回放与拐点时间轴", res));
+                return;
+            }
+            case "us-sessions": {
+                const res = await client.get("/global/us-sessions", {
+                    session: parseFlag("--session"),
+                    sector: parseFlag("--sector"),
+                    tradeDate: parseFlag("--date"),
+                });
+                console.log(formatEnvelopeForLlm("马上雷达 · 美股四时段行情与产业日内分时", res));
+                return;
+            }
+            case "news": {
+                const res = await client.get("/news/search", {
+                    keyword: parseFlag("--keyword"),
+                    minImportance: parseFlag("--importance") || "3",
+                    limit: parseFlag("--limit") || "20",
+                });
+                console.log(formatEnvelopeForLlm("马上雷达 · 7×24 财经快讯星级检索", res));
                 return;
             }
             case "briefing": {
@@ -140,6 +178,8 @@ async function runCli(args) {
                     "",
                     "用法：",
                     "  a-share-mcp                         启动标准 MCP Server (stdio)",
+                    "  a-share-mcp cli market-review       【复盘王牌】一键全维市场复盘 (--period INSTANT --days 5)",
+                    "  a-share-mcp cli intraday-flow       盘中五档资金回放与拐点时间轴 (--at 10:30 --metric main)",
                     "  a-share-mcp cli overview            A股大盘与情绪速览",
                     "  a-share-mcp cli limit-up            A股连板天梯与涨停突破",
                     "  a-share-mcp cli strong-stocks       A股强势股池与个股封板/炸板时间轴 (--code 300308)",
@@ -147,13 +187,15 @@ async function runCli(args) {
                     "  a-share-mcp cli sector-trend        板块多日连续资金趋势 (--sector 半导体 --days 10)",
                     "  a-share-mcp cli dragon-tiger        知名游资与机构龙虎榜 (--date YYYY-MM-DD)",
                     "  a-share-mcp cli global              全球跨市场产业雷达 (--market ALL|US|KR|METAL|MACRO)",
+                    "  a-share-mcp cli us-sessions         美股夜盘/盘前/盘中/盘后与产业日内曲线 (--session OVERNIGHT --sector 光通信)",
                     "  a-share-mcp cli futures-gold        国内主力期货与实时金价 (--exchange ALL --keyword 碳酸锂)",
                     "  a-share-mcp cli mapping             美股产业异动映射 A 股题材 (--sector 关键词 --top 5)",
-                    "  a-share-mcp cli themes              A股题材涨幅榜与搜索 (--keyword 关键词)",
+                    "  a-share-mcp cli themes              A股题材涨幅榜与多维筛选 (--keyword 关键词 --category 科技)",
                     "  a-share-mcp cli lookup              个股反查题材 & 板块题材穿透 (--query 中际旭创)",
                     "  a-share-mcp cli atlas               【会员】题材完整产业链上下游拆解 (--theme 光模块)",
                     "  a-share-mcp cli calendar            全球宏观财经日历与A股财报计划 (--start YYYY-MM-DD)",
-                    "  a-share-mcp cli briefing            每日盘前早报与全球快讯",
+                    "  a-share-mcp cli briefing            每日盘前早报与最新快讯",
+                    "  a-share-mcp cli news                7×24 财经快讯星级与关键词检索 (--importance 4 --keyword 算力)",
                     "",
                     "免费领取 API Key：微信搜索打开「马上雷达」小程序 → 我的 → AI 盯盘接入（API Key）",
                 ].join("\n"));

@@ -95,6 +95,26 @@ description: 查询 A 股大盘情绪、连板天梯、板块主力资金流、�
     node scripts/radar-cli.mjs atlas --theme CPO光模块
     ```
 
+15. **【复盘王牌】一键全维市场复盘聚合报告**（仅消耗1次额度，拉齐快照、15日量能、4~5星快讯、5日行业热力矩阵、多周期行业资金、盘中关键拐点时间轴与下一交易日宏观日程）：
+    ```bash
+    node scripts/radar-cli.mjs market-review --period INSTANT --days 5
+    ```
+
+16. **盘中五档资金分时回放与关键拐点时间轴**（支持 `--at 10:30` 回放盘中任意时刻主力/超大单/大单/中单/小单动向）：
+    ```bash
+    node scripts/radar-cli.mjs intraday-flow --at 10:30 --category INDUSTRY --metric main
+    ```
+
+17. **美股四时段（夜盘/盘前/盘中/盘后）独立看板与细分产业日内走势**：
+    ```bash
+    node scripts/radar-cli.mjs us-sessions --session OVERNIGHT --sector 光通信
+    ```
+
+18. **7×24 全球财经快讯按星级重要度与关键词检索**：
+    ```bash
+    node scripts/radar-cli.mjs news --importance 4 --keyword 算力
+    ```
+
 ## 回复规范
 
 - **盘前复盘建议组合**：先跑 `briefing` + `mapping --top 5` + `global --market ALL`，按「隔夜核心催化 → 美股映射 A 股题材与代表企业 → 风险提示」结构化输出。

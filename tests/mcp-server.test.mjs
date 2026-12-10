@@ -109,7 +109,7 @@ test("MCP Server exposes all 8 tools and 3 workflow prompts and executes get_us_
   ]);
 
   const { tools } = await mcpClient.listTools();
-  assert.equal(tools.length, 14);
+  assert.equal(tools.length, 18);
   const toolNames = tools.map((t) => t.name).sort();
   assert.deepEqual(toolNames, [
     "get_a_share_overview",
@@ -117,14 +117,18 @@ test("MCP Server exposes all 8 tools and 3 workflow prompts and executes get_us_
     "get_domestic_futures_and_gold",
     "get_dragon_tiger_board",
     "get_economic_calendar",
+    "get_full_market_review",
     "get_global_sector_radar",
+    "get_intraday_flow_replay",
     "get_limit_up_ladder",
     "get_sector_flow_trend",
     "get_sector_fund_flow",
     "get_strong_stock_and_limit_events",
     "get_theme_supply_chain_atlas",
+    "get_us_session_and_intraday",
     "get_us_to_ashare_mapping",
     "lookup_stock_and_sector_themes",
+    "search_finance_news",
     "search_hot_themes",
   ]);
 

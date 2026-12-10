@@ -84,15 +84,23 @@ export function registerRadarTools(server, client) {
             .default(5)
             .describe("当未指定特定产业时，自动提取美股异动前 N 大产业（1-10，默认5）"),
     }, async ({ sector, topSectors }) => toToolResult("马上雷达 · 美股产业异动 → A股题材跨市场映射", () => client.get("/cross-market/us-to-ashare", { sector, topSectors })));
-    server.tool("search_hot_themes", "检索 A 股热门题材涨幅榜或按关键词搜索题材/概念/成分股：返回题材实时涨跌幅、连涨天数、主力净流入及前3家代表企业摘要（完整产业链上下游图谱可在微信小程序「马上雷达」查看）。", {
+    server.tool("search_hot_themes", "检索 A 股热门题材涨幅榜、连涨榜或按大类/关键词搜索题材与成分股：支持按题材大类（category）、热度筛选器（filter）、涨跌幅或连涨天数排序，返回题材实时涨跌幅、连涨天数、主力净流入及前3家代表企业摘要。", {
         keyword: z
             .string()
             .optional()
             .describe("可选：题材名称、细分方向或 A 股公司名称/6位股票代码关键词"),
+        category: z
+            .string()
+            .optional()
+            .describe("可选：题材大类筛选（如“科技”、“制造”、“消费”、“周期”、“医药”等）"),
+        filter: z
+            .string()
+            .optional()
+            .describe("可选：专题筛选标签（如连涨、热点等后端支持的 filter 标识）"),
         sortBy: z
-            .enum(["changePercent", "streakDays"])
+            .enum(["changePercent", "streakDays", "consecutiveUpDays", "stockCount"])
             .default("changePercent")
-            .describe("排序字段：changePercent(按涨跌幅) 或 streakDays(按连涨/连跌天数)"),
+            .describe("排序字段：changePercent(按涨跌幅)、streakDays/consecutiveUpDays(按连涨天数)、stockCount(按成分股规模)"),
         sortOrder: z
             .enum(["desc", "asc"])
             .default("desc")
@@ -104,7 +112,14 @@ export function registerRadarTools(server, client) {
             .max(20)
             .default(15)
             .describe("返回条数（1-20，默认15）"),
-    }, async ({ keyword, sortBy, sortOrder, limit }) => toToolResult("马上雷达 · A股题材排行榜与检索", () => client.get("/themes/ranking", { keyword, sortBy, sortOrder, limit })));
+    }, async ({ keyword, category, filter, sortBy, sortOrder, limit }) => toToolResult("马上雷达 · A股题材排行榜与多维检索", () => client.get("/themes/ranking", {
+        keyword,
+        category,
+        filter,
+        sortBy,
+        sortOrder,
+        limit,
+    })));
     server.tool("get_daily_market_briefing", "获取马上雷达最新发布的每日盘前早报与全球 7x24 实时重要财经快讯。适合早晨开盘前 3 分钟快速掌握隔夜宏观事件、行业催化与政策动向。", {
         newsLimit: z
             .number()
@@ -215,4 +230,73 @@ export function registerRadarTools(server, client) {
             .min(1)
             .describe("必填：题材名称或题材 ID（如“CPO光模块”、“核电”、“固态电池”、“HBM存储”）"),
     }, async ({ theme }) => toToolResult(`马上雷达 · 题材上下游产业链图谱拆解 (${theme})`, () => client.get("/themes/atlas", { theme })));
+    server.tool("get_full_market_review", "【盘后/盘中复盘王牌】一键拉取小程序「复盘」Tab 同款全维聚合数据包（仅消耗1次额度）：包含指数与涨跌比、近15日两市量能趋势、当日4~5星重磅热点快讯、涨停梯队与高度周期、近N日行业涨跌幅热力矩阵、同花顺多周期(当日/3/5/10/20日)行业资金、盘中量能与主力资金关键拐点时间轴、龙虎榜上榜原因聚合，以及下一交易日重磅宏观日程。", {
+        industryPeriod: z
+            .enum(["INSTANT", "D3", "D5", "D10", "D20"])
+            .default("INSTANT")
+            .describe("同花顺行业资金统计周期：INSTANT(当日即时)、D3(3日)、D5(5日)、D10(10日)、D20(20日)"),
+        dailyDays: z
+            .number()
+            .int()
+            .min(1)
+            .max(10)
+            .default(5)
+            .describe("行业涨跌幅热力矩阵回看交易日天数（1-10，默认5日矩阵）"),
+    }, async ({ industryPeriod, dailyDays }) => toToolResult("马上雷达 · 全维市场复盘聚合报告", () => client.get("/a-share/market-review", { industryPeriod, dailyDays })));
+    server.tool("get_intraday_flow_replay", "【盘中资金回放与拐点时间轴】回放当日盘中任意时刻（如 '10:30'）的行业/概念五档资金（主力/超大单/大单/中单/小单）流入流出排行，并自动提取全天开盘、成交最活跃时段、主力资金由正转负/由负翻红拐点及高低点时间轴。适合回答“上午10:30跳水那波谁在砸盘/今天主力资金几点翻红”等问题。", {
+        at: z
+            .string()
+            .optional()
+            .describe("可选：回放时间点，支持 'HH:mm'（如 '10:30'、'14:15'）或完整时间，自动匹配最近真实快照；不传则返回最新快照"),
+        category: z
+            .enum(["INDUSTRY", "CONCEPT", "ALL"])
+            .default("INDUSTRY")
+            .describe("板块范围：INDUSTRY(行业板块，默认)、CONCEPT(概念板块)、ALL(全部)"),
+        metric: z
+            .enum(["main", "superLarge", "large", "medium", "small"])
+            .default("main")
+            .describe("五档资金排序口径：main(主力)、superLarge(超大单)、large(大单)、medium(中单)、small(小单/散户)"),
+        limit: z
+            .number()
+            .int()
+            .min(5)
+            .max(20)
+            .default(10)
+            .describe("净流入与净流出榜单各自截取条数（5-20，默认10）"),
+    }, async ({ at, category, metric, limit }) => toToolResult("马上雷达 · 盘中五档资金分时回放与关键拐点时间轴", () => client.get("/a-share/intraday-flow", { at, category, metric, limit })));
+    server.tool("get_us_session_and_intraday", "【美股四时段盯盘】精准切换查询美股 夜盘(OVERNIGHT) / 盘前(PRE_OPEN) / 常规盘中(TRADING) / 盘后(AFTER_HOURS) 独立产业行情看板，并支持传入特定美股细分产业（如“光通信”、“存储”、“PCB”）获取其5分钟级日内高低点曲线摘要及关联 A 股映射题材。适合白天 A 股盘中紧盯美股夜盘异动、傍晚盯美股盘前催化。", {
+        session: z
+            .enum(["OVERNIGHT", "PRE_OPEN", "TRADING", "AFTER_HOURS"])
+            .optional()
+            .describe("可选：指定美股交易时段 OVERNIGHT(夜盘)、PRE_OPEN(盘前)、TRADING(常规盘中)、AFTER_HOURS(盘后)；不传则自动返回当前最新时段"),
+        sector: z
+            .string()
+            .optional()
+            .describe("可选：美股细分产业代码或中文名（如“光通信”、“存储”、“核电”、“PCB”），传入后将额外拉取该产业当日日内分时高低点曲线与关联 A 股题材"),
+        tradeDate: z
+            .string()
+            .regex(/^\d{4}-\d{2}-\d{2}$/)
+            .optional()
+            .describe("可选：查询特定美股产业日内分时曲线的交易日期（YYYY-MM-DD）"),
+    }, async ({ session, sector, tradeDate }) => toToolResult("马上雷达 · 美股四时段行情与细分产业日内走势", () => client.get("/global/us-sessions", { session, sector, tradeDate })));
+    server.tool("search_finance_news", "【7×24 全球财经快讯检索】按星级重要度（1~5星，4~5星为重磅市场催化）与关键词（如“降准”、“关税”、“英伟达”、“算力”、“重组”）在全量实时财经快讯池中精准过滤检索，包含关联市场标的涨跌快照。", {
+        keyword: z
+            .string()
+            .optional()
+            .describe("可选：搜索关键词，多个词可用空格或逗号分隔（满足任一即可，匹配标题、摘要及关联股票/指数名称）"),
+        minImportance: z
+            .number()
+            .int()
+            .min(1)
+            .max(5)
+            .default(3)
+            .describe("最低星级重要度过滤（1-5，默认3星；传4可仅看4~5星重磅突发快讯）"),
+        limit: z
+            .number()
+            .int()
+            .min(1)
+            .max(50)
+            .default(20)
+            .describe("返回条数上限（1-50，默认20）"),
+    }, async ({ keyword, minImportance, limit }) => toToolResult("马上雷达 · 7×24 全球财经快讯星级检索", () => client.get("/news/search", { keyword, minImportance, limit })));
 }

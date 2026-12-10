@@ -8,6 +8,8 @@ const BASE_URL = (process.env.MASHANG_RADAR_BASE_URL || "https://www.mashangoffe
 const API_KEY = (process.env.MASHANG_RADAR_API_KEY || "").trim();
 
 const ROUTES = {
+  "market-review": { path: "/a-share/market-review", title: "全维市场复盘聚合报告", flags: { "--period": "industryPeriod", "--days": "dailyDays" } },
+  "intraday-flow": { path: "/a-share/intraday-flow", title: "盘中五档资金分时回放与关键拐点时间轴", flags: { "--at": "at", "--category": "category", "--metric": "metric", "--limit": "limit" } },
   overview: { path: "/a-share/overview", title: "A股大盘与情绪全景" },
   "limit-up": { path: "/a-share/limit-up", title: "A股连板天梯与涨停突破", flags: { "--days": "historyDays", "--limit": "firstBoardLimit" } },
   "strong-stocks": { path: "/a-share/strong-stocks", title: "A股强势股池与个股封板时间轴", flags: { "--code": "code", "--date": "tradeDate", "--limit": "poolLimit" } },
@@ -15,13 +17,15 @@ const ROUTES = {
   "sector-trend": { path: "/a-share/sector-flow-trend", title: "板块多日连续资金流趋势", flags: { "--sector": "sector", "--category": "category", "--days": "days", "--date": "tradeDate" } },
   "dragon-tiger": { path: "/a-share/dragon-tiger", title: "知名游资与机构龙虎榜", flags: { "--date": "date" } },
   global: { path: "/global/sectors", title: "全球跨市场产业雷达", flags: { "--market": "market" } },
+  "us-sessions": { path: "/global/us-sessions", title: "美股四时段行情与产业日内分时", flags: { "--session": "session", "--sector": "sector", "--date": "tradeDate" } },
   "futures-gold": { path: "/commodities/futures-and-gold", title: "国内主力期货与实时金价", flags: { "--exchange": "exchange", "--keyword": "keyword" } },
   mapping: { path: "/cross-market/us-to-ashare", title: "美股产业异动映射 A 股题材", flags: { "--sector": "sector", "--top": "topSectors" } },
-  themes: { path: "/themes/ranking", title: "A股热门题材排行与检索", flags: { "--keyword": "keyword", "--sort": "sortBy", "--order": "sortOrder", "--limit": "limit" } },
+  themes: { path: "/themes/ranking", title: "A股热门题材排行与多维检索", flags: { "--keyword": "keyword", "--category": "category", "--filter": "filter", "--sort": "sortBy", "--order": "sortOrder", "--limit": "limit" } },
   lookup: { path: "/themes/lookup", title: "个股与板块题材归属穿透", flags: { "--query": "query" } },
   atlas: { path: "/themes/atlas", title: "题材完整上下游产业链图谱", flags: { "--theme": "theme" } },
   calendar: { path: "/calendar", title: "全球宏观财经日历与财报披露计划", flags: { "--start": "startDate", "--end": "endDate", "--importance": "minImportance", "--limit": "limit" } },
   briefing: { path: "/briefing/latest", title: "每日盘前早报与全球快讯", flags: { "--limit": "newsLimit" } },
+  news: { path: "/news/search", title: "7×24 全球财经快讯星级检索", flags: { "--keyword": "keyword", "--importance": "minImportance", "--limit": "limit" } },
 };
 
 async function run() {
@@ -29,7 +33,7 @@ async function run() {
   const cmd = args[0];
   const route = ROUTES[cmd];
   if (!route) {
-    console.log("用法: node radar-cli.mjs <overview|limit-up|strong-stocks|sector-flow|sector-trend|dragon-tiger|global|futures-gold|mapping|themes|lookup|atlas|calendar|briefing> [options]");
+    console.log("用法: node radar-cli.mjs <market-review|intraday-flow|overview|limit-up|strong-stocks|sector-flow|sector-trend|dragon-tiger|global|us-sessions|futures-gold|mapping|themes|lookup|atlas|calendar|briefing|news> [options]");
     process.exit(cmd === "--help" || cmd === "-h" || !cmd ? 0 : 1);
   }
 

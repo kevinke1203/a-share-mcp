@@ -35,8 +35,8 @@
   },
   "type": "module",
   "bin": {
-    "a-share-mcp": "./dist/index.js",
-    "a-share-radar-mcp": "./dist/index.js"
+    "a-share-mcp": "dist/index.js",
+    "a-share-radar-mcp": "dist/index.js"
   },
   "files": [
     "dist",

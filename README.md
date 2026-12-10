@@ -1,6 +1,7 @@
 # 🔥 A-Share MCP & AI Skill（A股短线复盘与全球产业映射 MCP 插件 · 马上雷达开源）
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-kevinke1203%2Fa--share--mcp-181717?logo=github)](https://github.com/kevinke1203/a-share-mcp)
+[![GitHub Stars](https://img.shields.io/github/stars/kevinke1203/a-share-mcp?style=flat&logo=github&color=f59e0b)](https://github.com/kevinke1203/a-share-mcp/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-blue)](https://modelcontextprotocol.io)
 [![Agent Skill](https://img.shields.io/badge/Skill-Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-orange)](./skills/mashang-radar/SKILL.md)
@@ -251,6 +252,22 @@ npx -y github:kevinke1203/a-share-mcp cli limit-up
 # 搜索热门题材
 npx -y github:kevinke1203/a-share-mcp cli themes --keyword 存储
 ```
+
+---
+
+## ⭐ Star History
+
+如果本项目对你的 AI 量化盯盘与短线复盘有帮助，欢迎点亮右上角 **Star ⭐** 支持持续更新！
+
+<div align="center">
+  <a href="https://star-history.com/#kevinke1203/a-share-mcp&Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date" width="720" />
+    </picture>
+  </a>
+</div>
 
 ---
 

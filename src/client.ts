@@ -76,7 +76,7 @@ export class MashangRadarClient {
 
     const headers: Record<string, string> = {
       Accept: "application/json",
-      "User-Agent": "mashang-radar-mcp/0.1.0",
+      "User-Agent": "a-share-mcp/0.1.0",
     };
     if (this.apiKey) {
       headers["X-Radar-Key"] = this.apiKey;

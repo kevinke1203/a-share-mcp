@@ -1,5 +1,6 @@
-# 📡 Mashang Radar MCP & AI Skill（马上雷达财经行情开源插件）
+# 🔥 A-Share MCP & AI Skill（A股短线复盘与全球产业映射 MCP 插件 · 马上雷达开源）
 
+[![GitHub Repo](https://img.shields.io/badge/GitHub-kevinke1203%2Fa--share--mcp-181717?logo=github)](https://github.com/kevinke1203/a-share-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-blue)](https://modelcontextprotocol.io)
 [![Agent Skill](https://img.shields.io/badge/Skill-Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-orange)](./skills/mashang-radar/SKILL.md)
@@ -8,9 +9,10 @@
 
 不再用通用搜索引擎拼凑滞后资讯，一句话即可在 AI 中完成：
 - 🌎 **美股产业异动 → A 股题材映射**：*“昨晚美股领涨的细分产业有哪些？映射今天 A 股哪些题材与代表股？”*
-- 🚀 **短线情绪与连板天梯**：*“今天最高连板标杆是谁？2进3晋级率、炸板数和近10日连板情绪周期在什么阶段？”*
-- 💰 **主力板块资金雷达 & 游资龙虎榜**：*“今天主力净流入前五的板块是什么？章盟主、陈小群和机构席位买了什么？”*
-- 📰 **每日盘前早报与全球宏观**：*“用 3 句话总结今日盘前早报核心催化，并查看日韩/有色金属/VXX恐慌指数状态。”*
+- 🚀 **短线情绪、连板天梯 & 封板时间轴**：*“今天最高连板标杆是谁？300308 几点封板炸板？近10日连板情绪周期在什么阶段？”*
+- 💰 **多日板块资金雷达 & 游资龙虎榜**：*“半导体板块最近10天是持续吸金还是边拉边撤？今天章盟主、陈小群和机构席位买了什么？”*
+- 🥇 **国内主力期货、实时金价 & 宏观财报日历**：*“国内碳酸锂、沪铜期货和实时金价如何？本周有哪些重磅宏观数据与 A 股财报披露？”*
+- 🔗 **完整上下游产业链拆解**：*“帮我拆解 CPO光模块 / 固态电池 的上下游产业链环节与关联公司行情。”*
 
 ---
 
@@ -18,7 +20,7 @@
 
 > **不想折腾本地 Node 环境？或者想看实时分钟级分时曲线、完整上下游产业链图谱与全部关联企业？**
 >
-> 微信直接搜索小程序 **「马上雷达」** 即可免费体验完整可视化看板！（开源版底层结构化数据由「马上雷达」官方实时快照网关驱动）
+> 微信直接搜索小程序 **「马上雷达」** 即可免费体验完整可视化看板！（本开源项目底层高信噪比结构化数据由「马上雷达」官方实时快照网关驱动）
 
 <!-- 可放入小程序太阳码图片 assets/miniprogram-qrcode.png 与每日自动刷新的 assets/us-industry-poster.png -->
 
@@ -30,7 +32,7 @@
 
 1. 微信搜索并打开 **「马上雷达」** 小程序；
 2. 点击底部导航 **「我的」** → **「AI 盯盘接入（API Key）」**；
-3. 点击 **「免费生成专属 API Key」**（普通用户免费解锁 **300 次/日**，雷达会员专享 **2000 次/日**），并可直接在小程序内点击 **「复制 MCP 一键配置 JSON」**！
+3. 点击 **「一键生成密钥并复制安装提示词」**（普通用户免费解锁 **300 次/日**，雷达会员专享 **2000 次/日 + 完整产业链图谱拆解权限**）！
 
 ---
 
@@ -38,16 +40,16 @@
 
 ### ✨ 懒人最简方式：复制提示词发给 AI 一键安装
 
-直接把下面这段话复制粘贴给 **Cursor Agent / Claude Code / OpenClaw / Windsurf / Cline**，AI 会自动帮你写好配置并测试连通性（在「马上雷达」小程序领 Key 页面点击 **「一键生成密钥并复制安装提示词」** 可自动填入你的真实密钥）：
+直接把下面这段话复制粘贴给 **Cursor Agent / Claude Code / OpenClaw / Windsurf / Cline**，AI 会自动帮你写好配置并测试连通性（在「马上雷达」小程序领 Key 页面点击主按钮可自动嵌入你的真实密钥）：
 
 ```text
-请帮我安装并配置「马上雷达」财经行情 MCP Server（npm 包：mashang-radar-mcp）：
-1. 在当前客户端的 MCP 配置（mcpServers）中新增 "mashang-radar"：
+请帮我安装并配置「马上雷达」A股与跨市场财经行情 MCP Server（GitHub 仓库：https://github.com/kevinke1203/a-share-mcp）：
+1. 在当前客户端的 MCP 配置（mcpServers）中新增 "a-share-mcp"：
    - command: "npx"
-   - args: ["-y", "mashang-radar-mcp"]
+   - args: ["-y", "github:kevinke1203/a-share-mcp"]
    - env: { "MASHANG_RADAR_API_KEY": "msr_live_替换为你在马上雷达小程序免费领取的密钥" }
 2. 如果当前环境支持 Claude Code CLI，可直接运行：
-   claude mcp add mashang-radar -e MASHANG_RADAR_API_KEY=msr_live_你的密钥 -- npx -y mashang-radar-mcp
+   claude mcp add a-share-mcp -e MASHANG_RADAR_API_KEY=msr_live_你的密钥 -- npx -y github:kevinke1203/a-share-mcp
 3. 配置完成后，请调用 get_us_to_ashare_mapping 或 get_a_share_overview 验证连通性，并汇报今日核心行情。
 ```
 
@@ -55,14 +57,14 @@
 
 ### 方式一：手动配置 MCP Server（Claude Desktop / Cursor / Cherry Studio / Windsurf）
 
-确保本机已安装 `Node.js >= 18`，将以下配置粘贴到客户端的 `mcpServers` 配置文件中（无需手动克隆代码，`npx` 一键运行）：
+确保本机已安装 `Node.js >= 18`，将以下配置粘贴到客户端的 `mcpServers` 配置文件中（直接通过 GitHub 官方 `npx` 零克隆一键运行）：
 
 ```json
 {
   "mcpServers": {
-    "mashang-radar": {
+    "a-share-mcp": {
       "command": "npx",
-      "args": ["-y", "mashang-radar-mcp"],
+      "args": ["-y", "github:kevinke1203/a-share-mcp"],
       "env": {
         "MASHANG_RADAR_API_KEY": "msr_live_在马上雷达小程序免费领取的密钥"
       }
@@ -71,23 +73,22 @@
 }
 ```
 
+> 若已安装 npm 包 `a-share-radar-mcp`，也可将 `args` 设为 `["-y", "a-share-radar-mcp"]`。
+
 #### Claude Code 一键添加 MCP
 ```bash
-claude mcp add mashang-radar -e MASHANG_RADAR_API_KEY=msr_live_你的密钥 -- npx -y mashang-radar-mcp
+claude mcp add a-share-mcp -e MASHANG_RADAR_API_KEY=msr_live_你的密钥 -- npx -y github:kevinke1203/a-share-mcp
 ```
 
 ---
 
 ### 方式二：作为 AI Agent Skill 接入（Claude Code / Codex / OpenClaw / Antigravity）
 
-如果你使用支持 `SKILL.md` 的智能体，仓库内的 [`skills/mashang-radar`](./skills/mashang-radar) 目录**零第三方 npm 依赖**，直接拷贝即可生效：
+如果你使用支持 `SKILL.md` 的智能体，仓库内的 [`skills/mashang-radar`](./skills/mashang-radar) 目录**零第三方 npm 依赖**，克隆后直接拷贝即可生效：
 
 ```bash
-# Claude Code 全局安装 Skill
-cp -r skills/mashang-radar ~/.claude/skills/mashang-radar
-
-# 或放到项目级 .agents/skills 目录
-cp -r skills/mashang-radar ./.agents/skills/mashang-radar
+git clone https://github.com/kevinke1203/a-share-mcp.git
+cp -r a-share-mcp/skills/mashang-radar ~/.claude/skills/mashang-radar
 ```
 
 在终端配置好环境变量即可随时唤醒：
@@ -129,13 +130,13 @@ export MASHANG_RADAR_API_KEY="msr_live_你的密钥"
 
 ```bash
 # 查看美股异动产业 → A股题材映射
-npx mashang-radar-mcp cli mapping --top 5
+npx -y github:kevinke1203/a-share-mcp cli mapping --top 5
 
 # 查看今日连板天梯
-npx mashang-radar-mcp cli limit-up
+npx -y github:kevinke1203/a-share-mcp cli limit-up
 
 # 搜索热门题材
-npx mashang-radar-mcp cli themes --keyword 存储
+npx -y github:kevinke1203/a-share-mcp cli themes --keyword 存储
 ```
 
 ---

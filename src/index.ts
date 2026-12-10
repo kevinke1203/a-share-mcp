@@ -13,7 +13,7 @@ import { registerRadarTools } from "./tools.js";
 
 export function createRadarMcpServer(client = new MashangRadarClient()): McpServer {
   const server = new McpServer({
-    name: "mashang-radar",
+    name: "a-share-mcp",
     version: "0.1.0",
   });
   registerRadarTools(server, client);
@@ -144,24 +144,25 @@ async function runCli(args: string[]): Promise<void> {
       default: {
         console.log(
           [
-            "马上雷达 CLI & MCP Server (mashang-radar-mcp)",
+            "A股 & 全球跨市场盯盘 CLI & MCP Server (a-share-mcp · 马上雷达开源)",
+            "GitHub: https://github.com/kevinke1203/a-share-mcp",
             "",
             "用法：",
-            "  mashang-radar-mcp                         启动标准 MCP Server (stdio)",
-            "  mashang-radar-mcp cli overview            A股大盘与情绪速览",
-            "  mashang-radar-mcp cli limit-up            A股连板天梯与涨停突破",
-            "  mashang-radar-mcp cli strong-stocks       A股强势股池与个股封板/炸板时间轴 (--code 300308)",
-            "  mashang-radar-mcp cli sector-flow         A股板块即时主力资金雷达",
-            "  mashang-radar-mcp cli sector-trend        板块多日连续资金趋势 (--sector 半导体 --days 10)",
-            "  mashang-radar-mcp cli dragon-tiger        知名游资与机构龙虎榜 (--date YYYY-MM-DD)",
-            "  mashang-radar-mcp cli global              全球跨市场产业雷达 (--market ALL|US|KR|METAL|MACRO)",
-            "  mashang-radar-mcp cli futures-gold        国内主力期货与实时金价 (--exchange ALL --keyword 碳酸锂)",
-            "  mashang-radar-mcp cli mapping             美股产业异动映射 A 股题材 (--sector 关键词 --top 5)",
-            "  mashang-radar-mcp cli themes              A股题材涨幅榜与搜索 (--keyword 关键词)",
-            "  mashang-radar-mcp cli lookup              个股反查题材 & 板块题材穿透 (--query 中际旭创)",
-            "  mashang-radar-mcp cli atlas               【会员】题材完整产业链上下游拆解 (--theme 光模块)",
-            "  mashang-radar-mcp cli calendar            全球宏观财经日历与A股财报计划 (--start YYYY-MM-DD)",
-            "  mashang-radar-mcp cli briefing            每日盘前早报与全球快讯",
+            "  a-share-mcp                         启动标准 MCP Server (stdio)",
+            "  a-share-mcp cli overview            A股大盘与情绪速览",
+            "  a-share-mcp cli limit-up            A股连板天梯与涨停突破",
+            "  a-share-mcp cli strong-stocks       A股强势股池与个股封板/炸板时间轴 (--code 300308)",
+            "  a-share-mcp cli sector-flow         A股板块即时主力资金雷达",
+            "  a-share-mcp cli sector-trend        板块多日连续资金趋势 (--sector 半导体 --days 10)",
+            "  a-share-mcp cli dragon-tiger        知名游资与机构龙虎榜 (--date YYYY-MM-DD)",
+            "  a-share-mcp cli global              全球跨市场产业雷达 (--market ALL|US|KR|METAL|MACRO)",
+            "  a-share-mcp cli futures-gold        国内主力期货与实时金价 (--exchange ALL --keyword 碳酸锂)",
+            "  a-share-mcp cli mapping             美股产业异动映射 A 股题材 (--sector 关键词 --top 5)",
+            "  a-share-mcp cli themes              A股题材涨幅榜与搜索 (--keyword 关键词)",
+            "  a-share-mcp cli lookup              个股反查题材 & 板块题材穿透 (--query 中际旭创)",
+            "  a-share-mcp cli atlas               【会员】题材完整产业链上下游拆解 (--theme 光模块)",
+            "  a-share-mcp cli calendar            全球宏观财经日历与A股财报计划 (--start YYYY-MM-DD)",
+            "  a-share-mcp cli briefing            每日盘前早报与全球快讯",
             "",
             "免费领取 API Key：微信搜索打开「马上雷达」小程序 → 我的 → AI 盯盘接入（API Key）",
           ].join("\n")
@@ -199,7 +200,7 @@ function checkIsDirectRun(): boolean {
 
 if (checkIsDirectRun()) {
   main().catch((error) => {
-    console.error("Fatal error starting mashang-radar-mcp:", error);
+    console.error("Fatal error starting a-share-mcp:", error);
     process.exit(1);
   });
 }

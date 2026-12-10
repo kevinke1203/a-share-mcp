@@ -1,11 +1,13 @@
 {
-  "name": "mashang-radar-mcp",
+  "name": "a-share-radar-mcp",
   "version": "0.1.0",
-  "description": "A股连板天梯、板块资金雷达、游资龙虎榜与美股跨市场产业题材映射 MCP Server & AI Skill（马上雷达官方开源）",
+  "description": "🔥 A股 & 美股跨市场盯盘 MCP Server / AI Skill — 支持连板天梯、游资龙虎榜、板块主力资金、期货金价、美股产业映射A股题材与产业链拆解（马上雷达开源）",
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
     "a-share",
+    "china-stock",
     "stock",
     "finance",
     "quant",
@@ -20,10 +22,18 @@
   ],
   "license": "MIT",
   "author": "Mashang Radar Team",
-  "homepage": "https://www.mashangoffer.com",
+  "homepage": "https://github.com/kevinke1203/a-share-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kevinke1203/a-share-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kevinke1203/a-share-mcp/issues"
+  },
   "type": "module",
   "bin": {
-    "mashang-radar-mcp": "./dist/index.js"
+    "a-share-mcp": "./dist/index.js",
+    "a-share-radar-mcp": "./dist/index.js"
   },
   "files": [
     "dist",

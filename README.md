@@ -4,16 +4,30 @@
 [![GitHub Stars](https://img.shields.io/github/stars/kevinke1203/a-share-mcp?style=flat&logo=github&color=f59e0b)](https://github.com/kevinke1203/a-share-mcp/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-blue)](https://modelcontextprotocol.io)
-[![Agent Skill](https://img.shields.io/badge/Skill-Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-orange)](./skills/mashang-radar/SKILL.md)
+[![Agent Skill](https://img.shields.io/badge/Skill-WorkBuddy%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-orange)](./skills/mashang-radar/SKILL.md)
 
-让 **Claude Desktop、Cursor、Cherry Studio、Windsurf、Claude Code、Codex、OpenClaw** 秒懂 **A 股交易语境**与**全球跨市场产业映射**的开源 MCP Server & Agent Skill。
+让 **WorkBuddy、Claude Desktop、Cursor、Cherry Studio、Windsurf、Claude Code、Codex、OpenClaw** 秒懂 **A 股实战交易语境**与**全球跨市场产业映射**的开源 MCP Server & Agent Skill。
 
-不再用通用搜索引擎拼凑滞后资讯，一句话即可在 AI 中完成：
-- 🌎 **美股产业异动 → A 股题材映射**：*“昨晚美股领涨的细分产业有哪些？映射今天 A 股哪些题材与代表股？”*
-- 🚀 **短线情绪、连板天梯 & 封板时间轴**：*“今天最高连板标杆是谁？300308 几点封板炸板？近10日连板情绪周期在什么阶段？”*
-- 💰 **多日板块资金雷达 & 游资龙虎榜**：*“半导体板块最近10天是持续吸金还是边拉边撤？今天章盟主、陈小群和机构席位买了什么？”*
-- 🥇 **国内主力期货、实时金价 & 宏观财报日历**：*“国内碳酸锂、沪铜期货和实时金价如何？本周有哪些重磅宏观数据与 A 股财报披露？”*
-- 🔗 **完整上下游产业链拆解**：*“帮我拆解 CPO光模块 / 固态电池 的上下游产业链环节与关联公司行情。”*
+告别用通用搜索引擎拼凑滞后噪音与假研报——接上它，你的 AI 助手立刻化身为 **7×24 小时盯盘的游资复盘助理 + 跨市场产业研究员**，一句话即可驱动多工具交叉推演：
+
+### 🎯 核心实战场景（覆盖盘前 · 盘中 · 盘后 · 深度投研全链路）
+
+- 🌅 **【08:30 盘前抢先机】隔夜美股/日韩异动 → 今日 A 股题材推演**
+  > 💬 *“结合今日盘前早报，昨晚美股夜盘和日韩存储、光模块产业表现如何？自动映射今天 A 股最可能共振高开的细分题材、核心代表股以及历史连涨热度。”*
+- 🌡️ **【10:30 盘中辨真假】全天放缩量预测 + 主力资金真假突破识别**
+  > 💬 *“现在大盘情绪多少分？按当前分时预测今天两市能放量到多少亿？帮我对比半导体板块今日实时主力流入和近 10 日资金趋势，判断今天是真突破吸金还是主力借拉升派发？”*
+- 🚀 **【13:30 打板盯高标】连板天梯情绪周期 + 个股分钟级封炸板复盘**
+  > 💬 *“梳理当前连板天梯各梯队晋级率和近 10 日最高板情绪周期（冰点/发酵/高潮/退潮）；再查一下 300308 今天几点封板、有没有炸板回封，以及当前强势股池里有哪些断板反包候选？”*
+- 🐉 **【17:30 盘后跟主力】知名游资席位（章盟主/陈小群/作手新一）与机构动向透视**
+  > 💬 *“帮我做一份今日龙虎榜深度复盘：章盟主、陈小群、上塘路和机构专用席位今天分别重仓抢筹了哪些票？有没有游资与机构共同净买入的共振标的？”*
+- 🔗 **【产业深度投研】单题材完整上下游产业链图谱 & 核心逻辑拆解**
+  > 💬 *“帮我完整拆解『CPO光模块』和『固态电池』的上游原材料、中游制造与下游应用环节，列出每个细分方向的核心受益逻辑与领涨代表企业。”*
+- 🔍 **【个股/板块双向穿透】1 秒厘清陌生异动股的正宗题材血统**
+  > 💬 *“盘中突然异动的『中际旭创』正宗归属哪些高景气细分题材？另外把东财『光学光电子』大板块穿透拆解成更细分的实战子题材对比强弱。”*
+- 🥇 **【商品期货 × 股票联动】国内六大期交所主力合约 & 实时黄金报价共振**
+  > 💬 *“查一下今天沪金、沪铜、碳酸锂主力期货涨跌，以及国内金价与周大福等品牌金店实时报价，结合有色金属题材看看期股联动强度。”*
+- 🤖 **【WorkBuddy / OpenClaw 自动化】定时生成早晚报 & 宏观财报排雷提醒**
+  > 💬 *“每周一早上自动拉取本周美联储议息/CPI重磅宏观日历与持仓股 A 股财报披露时间表，每天 15:15 自动生成当日连板情绪+主力资金+龙虎榜复盘简报发给我。”*
 
 ---
 
@@ -152,7 +166,7 @@
 
 ### ✨ 懒人最简方式：复制提示词发给 AI 一键安装
 
-直接把下面这段话复制粘贴给 **Cursor Agent / Claude Code / OpenClaw / Windsurf / Cline**，AI 会自动帮你写好配置并测试连通性（在「马上雷达」小程序领 Key 页面点击主按钮可自动嵌入你的真实密钥）：
+直接把下面这段话复制粘贴给 **WorkBuddy / Cursor Agent / Claude Code / OpenClaw / Windsurf / Cline**，AI 会自动帮你写好配置并测试连通性（在「马上雷达」小程序领 Key 页面点击主按钮可自动嵌入你的真实密钥）：
 
 ```text
 请帮我安装并配置「马上雷达」A股与跨市场财经行情 MCP Server（GitHub 仓库：https://github.com/kevinke1203/a-share-mcp）：
@@ -167,7 +181,7 @@
 
 ---
 
-### 方式一：手动配置 MCP Server（Claude Desktop / Cursor / Cherry Studio / Windsurf）
+### 方式一：手动配置 MCP Server（WorkBuddy / Claude Desktop / Cursor / Cherry Studio / Windsurf）
 
 确保本机已安装 `Node.js >= 18`，将以下配置粘贴到客户端的 `mcpServers` 配置文件中（直接通过 GitHub 官方 `npx` 零克隆一键运行）：
 
@@ -194,7 +208,7 @@ claude mcp add a-share-mcp -e MASHANG_RADAR_API_KEY=msr_live_你的密钥 -- npx
 
 ---
 
-### 方式二：作为 AI Agent Skill 接入（Claude Code / Codex / OpenClaw / Antigravity）
+### 方式二：作为 AI Agent Skill 接入（WorkBuddy / Claude Code / Codex / OpenClaw / Antigravity）
 
 如果你使用支持 `SKILL.md` 的智能体，仓库内的 [`skills/mashang-radar`](./skills/mashang-radar) 目录**零第三方 npm 依赖**，克隆后直接拷贝即可生效：
 

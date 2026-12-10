@@ -38,6 +38,90 @@
 </table>
 </div>
 
+### 📊 「马上雷达」小程序实盘看板预览（MCP 同源数据底座）
+
+> AI 通过本仓库 MCP / Skill 获取到的结构化行情，与下方小程序实时看板**同源同步**（点击任意截图可放大查看高清细节）：
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/01-sentiment-volume.jpg" alt="市场情绪与量能预测" width="185" /><br />
+      <b>情绪仪表盘 & 量能分时预测</b><br />
+      <sub><code>get_a_share_overview</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/02-sector-radar.jpg" alt="板块主力资金雷达" width="185" /><br />
+      <b>板块主力资金实时雷达</b><br />
+      <sub><code>get_sector_fund_flow</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/03-dragon-tiger.jpg" alt="知名游资龙虎榜明细" width="185" /><br />
+      <b>知名游资席位龙虎榜明细</b><br />
+      <sub><code>get_dragon_tiger_board</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/04-limit-up-overview.jpg" alt="盘中涨停与连板晋级" width="185" /><br />
+      <b>盘中涨停表现 & 连板晋级率</b><br />
+      <sub><code>get_limit_up_ladder</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/05-us-sector-strength.jpg" alt="美股细分产业强度" width="185" /><br />
+      <b>美股细分产业强度 & 弹幕</b><br />
+      <sub><code>get_us_to_ashare_mapping</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/06-theme-ranking.jpg" alt="A股实时题材涨幅榜" width="185" /><br />
+      <b>A 股实时热门题材涨幅榜</b><br />
+      <sub><code>search_hot_themes</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/07-supply-chain-atlas.jpg" alt="上下游产业链图谱" width="185" /><br />
+      <b>上下游产业链图谱与核心逻辑</b><br />
+      <sub><code>get_theme_supply_chain_atlas</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/08-market-review.jpg" alt="全维市场复盘与热点快讯" width="185" /><br />
+      <b>盘后复盘 & 四星五星快讯</b><br />
+      <sub><code>get_daily_market_briefing</code></sub>
+    </td>
+  </tr>
+</table>
+</div>
+
+<details>
+<summary><b>👉 点击展开更多特色看板（全球股指地图 / 日韩核心产业 / 实时金价期货 / 盘中时间轴与宏观日历）</b></summary>
+<br />
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/09-global-indices-news.jpg" alt="全球财经股指与7x24快讯" width="185" /><br />
+      <b>全球财经股指 & 7x24 快讯</b><br />
+      <sub><code>get_daily_market_briefing</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/10-kr-jp-sectors.jpg" alt="日韩产业行情" width="185" /><br />
+      <b>日韩半导体/存储/汽车产业</b><br />
+      <sub><code>get_global_sector_radar</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/11-gold-commodities.jpg" alt="国内外金价与实物黄金" width="185" /><br />
+      <b>实时黄金/金店报价 & 主力期货</b><br />
+      <sub><code>get_domestic_futures_and_gold</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/screenshots/12-timeline-calendar.jpg" alt="盘中关键时间轴与全球财经日历" width="185" /><br />
+      <b>盘中资金时间轴 & 宏观日历</b><br />
+      <sub><code>get_economic_calendar</code></sub>
+    </td>
+  </tr>
+</table>
+</div>
+</details>
+
 ---
 
 ## 🔑 10 秒免费获取专属 API Key

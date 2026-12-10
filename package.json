@@ -1,7 +1,7 @@
 {
   "name": "a-share-radar-mcp",
-  "version": "0.1.2",
-  "description": "📊 A股 & 全球跨市场 AI 量化投研 MCP Server / Agent Skill — 提供跨市场产业动量映射、五档微观资金流、量能情绪因子、涨停周期结构、席位资金矩阵与产业链知识图谱（马上雷达开源）",
+  "version": "0.1.3",
+  "description": "📊 A股 & 全球跨市场 AI 量化看盘与复盘 MCP Server / Agent Skill — 实时查询美股映射A股题材、主力资金回放、全天量能预测、连板天梯、龙虎榜、期货金价与产业链图谱（马上雷达开源）",
   "keywords": [
     "mcp",
     "mcp-server",

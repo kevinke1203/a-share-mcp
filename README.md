@@ -1,4 +1,4 @@
-# 📊 A-Share MCP & AI Quant Skill（A股量化投研与全球跨市场信号引擎 · 马上雷达开源）
+# 📊 A-Share MCP & AI Skill（A股 AI 量化看盘与全球产业映射插件 · 马上雷达开源）
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-kevinke1203%2Fa--share--mcp-181717?logo=github)](https://github.com/kevinke1203/a-share-mcp)
 [![npm version](https://img.shields.io/npm/v/a-share-radar-mcp?logo=npm&color=cb3837)](https://www.npmjs.com/package/a-share-radar-mcp)
@@ -8,33 +8,25 @@
 [![MCP Compatible](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-blue)](https://modelcontextprotocol.io)
 [![Agent Skill](https://img.shields.io/badge/Skill-WorkBuddy%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-orange)](https://github.com/kevinke1203/a-share-mcp/blob/main/skills/mashang-radar/SKILL.md)
 
-为 **WorkBuddy、Claude Desktop、Cursor、Cherry Studio、Windsurf、Claude Code、Codex、OpenClaw** 注入 **A 股微观结构量化特征**与**全球跨市场产业动量因子**的开源 MCP Server & AI Quant Skill（npm 包名：`a-share-radar-mcp` · GitHub 仓库：[`kevinke1203/a-share-mcp`](https://github.com/kevinke1203/a-share-mcp)）。
+让 **WorkBuddy、Claude Desktop、Cursor、Cherry Studio、Windsurf、Claude Code、Codex、OpenClaw** 直接连上 **A 股实时量化数据**与**全球跨市场产业行情**的开源 MCP Server & Agent Skill（npm 包：`a-share-radar-mcp` · GitHub：[`kevinke1203/a-share-mcp`](https://github.com/kevinke1203/a-share-mcp)）。
 
 ```bash
-# 零配置极速启动量化数据 MCP Server（或加上 cli market-review 直接输出量化复盘截面）
+# 零配置一键启动 MCP Server（或加上 cli market-review 直接在终端看今日复盘）
 npx -y a-share-radar-mcp
 ```
 
-告别用通用网页搜索拼凑非结构化滞后文本——本项目将清洗对齐后的 **18 组高信噪比结构化量化特征流**（跨市场产业动量传染、五档微观资金切分、日内分时拐点时间序列、量能回归预测、情绪周期状态机、聪明钱席位矩阵、期现基差联动与宏观事件日历）直连大模型，让你的 AI 编程与智能体环境秒变 **7×24 小时在线的 AI 量化投研工作台 & 多因子信号挖掘引擎**：
+不用再让 AI 去网页搜索滞后的二手资讯——直接喂给它干净客观的**量能、资金、涨停、龙虎榜与跨市场实时数据**，一句话就能帮你做量化分析与每日复盘：
 
-### 🎯 八大 AI 量化投研与因子挖掘场景
+### 🎯 你可以直接这样问 AI（8 大高频量化看盘场景）
 
-- 🌎 **【跨市场动量传染因子 (Cross-Market Momentum)】隔夜美股/日韩产业 α → A 股映射因子池构建**
-  > 💬 *“拉取隔夜美股四时段（含夜盘/盘前）与日韩存储、光通信产业动量截面，结合映射知识库输出今日 A 股高相关性题材候选池、历史连涨持续性因子及核心成分股权重。”*
-- 🌡️ **【市场状态识别与流动性择时 (Regime & Liquidity Timing)】日内全天量能回归预测 + 情绪/恐慌分位建模**
-  > 💬 *“提取当前市场情绪分、恐慌指数与近 15 日两市成交额序列，基于当前分时量能预测模型评估全天流动性扩张/收缩幅度，结合两融余额斜率判断当前市场处于风险偏好扩张期还是防御退潮期。”*
-- 💰 **【微观资金流结构因子 (Order-Flow Microstructure)】五档资金日内分时回放 & 多周期吸筹斜率检验**
-  > 💬 *“回放今日 10:30 指数分歧时刻的行业五档资金（主力/超大单/大单/中单/小单）截面并提取全天资金翻红拐点；再结合半导体板块近 10 日主力与散户小单背离度，量化检验机构资金是持续建仓还是拉高派发。”*
-- 🚀 **【短线动量与情绪周期状态机 (Limit-Up Regime)】晋级率转移矩阵、封炸板微观时间戳 & 断板反包因子**
-  > 💬 *“统计当前 1进2、2进3 至高标连板晋级率矩阵及近 15 日高度周期分布；提取 300308 当日精确到秒级的封板/炸板/回封微观事件流，并在强势股池中筛选高换手断板反包因子标的。”*
-- 🐉 **【聪明钱席位行为矩阵 (Smart-Money Seat Matrix)】顶级游资与机构专用席位协同共振信号挖掘**
-  > 💬 *“构建今日龙虎榜席位资金矩阵：按上榜原因（偏离值/换手率/振幅）归因成交额分布，并检索章盟主、陈小群、上塘路等活跃游资席位与机构专用席位同向净买入的协同共振标的。”*
-- 🔗 **【产业链知识图谱传导 (Supply-Chain Graph Alpha)】上下游环节景气度扩散与滞涨补涨节点定位**
-  > 💬 *“调用产业链知识图谱拆解『CPO光模块』与『固态电池』的上游材料/设备 → 中游制造 → 下游应用拓扑结构，对比各子环节实时涨跌幅均值，挖掘上游已启动而中下游尚未充分定价的传导节点。”*
-- 🔍 **【多维题材聚类与双向映射 (Entity-Theme Clustering)】个股因子暴露归因 & 行业板块细粒度下钻**
-  > 💬 *“对异动样本股『中际旭创』进行细分概念因子暴露归因，并将东财『光学光电子』宽基行业下钻拆解为高锐度子题材，横向对比各子方向的动量强度与成分股宽度。”*
-- 🤖 **【WorkBuddy / Cursor / OpenClaw 自动化量化流水线】事件驱动排雷、期现跨资产联动 & 定时投研简报**
-  > 💬 *“汇总六大期交所主力合约（沪金/沪铜/碳酸锂/股指/国债）与现货金价动量，结合本周 4 星以上宏观 CPI/美联储议息与 A 股财报披露日历评估事件风险暴露，在 Cursor / WorkBuddy 中自动编写量化筛选脚本并每日定时推送多因子复盘日报。”*
+- 🌎 **隔夜美股/日韩 → A 股映射**：*“昨晚美股夜盘和日韩哪些科技产业涨得最好？对应今天 A 股哪些题材和代表公司？”*
+- 🌡️ **大盘情绪 & 全天成交额预测**：*“现在市场情绪多少分？按当前成交速度，今天两市预计放量还是缩量？最近融资资金在加仓吗？”*
+- 💰 **主力资金追踪 & 盘中回放**：*“回放一下上午 10:30 大盘跳水时是哪些板块主力在流出？半导体最近 10 天是持续吸金还是边拉边撤？”*
+- 🚀 **连板梯队 & 龙头封炸板细节**：*“今天连板晋级率怎么样、最高几板？帮我查一下 300308 今天几点封板、盘中有没有炸板？”*
+- 🐉 **机构与知名游资龙虎榜**：*“今天龙虎榜上，机构席位和章盟主、陈小群等知名游资都在净买入哪些股票？有没有共同买进的？”*
+- 🔗 **题材上下游产业链拆解**：*“把『CPO光模块』按上游材料、中游制造、下游应用拆解一下，看看哪个细分环节今天涨了、哪个还没动？”*
+- 🥇 **期货金价 & 宏观财报日历排雷**：*“今天沪铜、碳酸锂期货和实时金价走势如何？本周有哪些重磅宏观数据（美联储/CPI）和公司财报披露？”*
+- 🤖 **量化筛选脚本 & 自动早晚报**：*“拉取近 5 日行业资金热力图和连涨题材数据帮我写个量化筛选脚本，并在每天收盘后自动生成复盘日报。”*
 
 ---
 
@@ -241,7 +233,7 @@ export MASHANG_RADAR_API_KEY="msr_live_你的密钥"
 
 ---
 
-<h2 id="mcp-tools">🛠️ 内置 18 大量化特征与行情工具 (Quant & Market MCP Tools)</h2>
+<h2 id="mcp-tools">🛠️ 内置 18 大量化看盘与复盘工具 (MCP Tools)</h2>
 
 | 工具名称 | 核心能力说明 | 典型提问示例 |
 | :--- | :--- | :--- |

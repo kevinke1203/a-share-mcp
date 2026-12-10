@@ -1,6 +1,6 @@
 {
   "name": "a-share-radar-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "🔥 A股 & 美股跨市场盯盘 MCP Server / AI Skill — 支持连板天梯、游资龙虎榜、板块主力资金、期货金价、美股产业映射A股题材与产业链拆解（马上雷达开源）",
   "keywords": [
     "mcp",

@@ -2,12 +2,18 @@
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-kevinke1203%2Fa--share--mcp-181717?logo=github)](https://github.com/kevinke1203/a-share-mcp)
 [![npm version](https://img.shields.io/npm/v/a-share-radar-mcp?logo=npm&color=cb3837)](https://www.npmjs.com/package/a-share-radar-mcp)
+[![npm downloads](https://img.shields.io/npm/dm/a-share-radar-mcp?logo=npm&color=16a34a)](https://www.npmjs.com/package/a-share-radar-mcp)
 [![GitHub Stars](https://img.shields.io/github/stars/kevinke1203/a-share-mcp?style=flat&logo=github&color=f59e0b)](https://github.com/kevinke1203/a-share-mcp/stargazers)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/kevinke1203/a-share-mcp/blob/main/LICENSE)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-blue)](https://modelcontextprotocol.io)
-[![Agent Skill](https://img.shields.io/badge/Skill-WorkBuddy%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-orange)](./skills/mashang-radar/SKILL.md)
+[![Agent Skill](https://img.shields.io/badge/Skill-WorkBuddy%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-orange)](https://github.com/kevinke1203/a-share-mcp/blob/main/skills/mashang-radar/SKILL.md)
 
-让 **WorkBuddy、Claude Desktop、Cursor、Cherry Studio、Windsurf、Claude Code、Codex、OpenClaw** 秒懂 **A 股实战交易语境**与**全球跨市场产业映射**的开源 MCP Server & Agent Skill。
+让 **WorkBuddy、Claude Desktop、Cursor、Cherry Studio、Windsurf、Claude Code、Codex、OpenClaw** 秒懂 **A 股实战交易语境**与**全球跨市场产业映射**的开源 MCP Server & Agent Skill（npm 包名：`a-share-radar-mcp` · GitHub 仓库：[`kevinke1203/a-share-mcp`](https://github.com/kevinke1203/a-share-mcp)）。
+
+```bash
+# 零配置极速启动 MCP Server（或加上 cli market-review 直接在终端复盘）
+npx -y a-share-radar-mcp
+```
 
 告别用通用搜索引擎拼凑滞后噪音与假研报——接上它，你的 AI 助手立刻化身为 **7×24 小时盯盘的游资复盘助理 + 跨市场产业研究员**，一句话即可驱动多工具交叉推演：
 
@@ -63,44 +69,44 @@
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/08-daily-market-briefing.jpg" alt="全维市场复盘聚合报告" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/08-daily-market-briefing.jpg" alt="全维市场复盘聚合报告" width="155" /><br />
       <b>🧩 一键全维市场复盘</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_full_market_review</code></a><br />1次调用拉齐快照/热力矩阵/资金/日程</sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/01-us-to-ashare-mapping.jpg" alt="美股细分产业映射A股题材" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/01-us-to-ashare-mapping.jpg" alt="美股细分产业映射A股题材" width="155" /><br />
       <b>🌎 美股四时段 & 题材映射</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_us_to_ashare_mapping</code></a><br />含 <a href="#mcp-tools"><code>get_us_session_and_intraday</code></a></sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/02-a-share-overview.jpg" alt="市场情绪仪表盘与量能分时预测" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/02-a-share-overview.jpg" alt="市场情绪仪表盘与量能分时预测" width="155" /><br />
       <b>🌡️ 情绪仪表盘 & 量能预测</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_a_share_overview</code></a><br />盘中实时预测全天放缩量与情绪分</sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/03-limit-up-ladder.jpg" alt="盘中涨停表现与连板晋级率" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/03-limit-up-ladder.jpg" alt="盘中涨停表现与连板晋级率" width="155" /><br />
       <b>🚀 涨停表现 & 连板晋级率</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_limit_up_ladder</code></a><br />首板至高标晋级梯队与炸板率统计</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/04-sector-fund-flow.jpg" alt="板块主力资金实时雷达" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/04-sector-fund-flow.jpg" alt="板块主力资金实时雷达" width="155" /><br />
       <b>💰 板块主力资金实时雷达</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_sector_fund_flow</code></a><br />主力/小单即时净流入流出排行榜</sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/05-dragon-tiger-board.jpg" alt="知名游资席位龙虎榜明细" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/05-dragon-tiger-board.jpg" alt="知名游资席位龙虎榜明细" width="155" /><br />
       <b>🐉 知名游资席位龙虎榜</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_dragon_tiger_board</code></a><br />章盟主/作手新一/机构净买卖追踪</sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/06-search-hot-themes.jpg" alt="A股实时热门题材涨幅榜" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/06-search-hot-themes.jpg" alt="A股实时热门题材涨幅榜" width="155" /><br />
       <b>🔥 热门题材榜 & 多维筛选</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>search_hot_themes</code></a><br />按大类/连涨天数/涨跌幅筛选代表股</sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/07-theme-supply-chain-atlas.jpg" alt="上下游产业链图谱与核心逻辑" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/07-theme-supply-chain-atlas.jpg" alt="上下游产业链图谱与核心逻辑" width="155" /><br />
       <b>👑 上下游产业链图谱拆解</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_theme_supply_chain_atlas</code></a><br />雷达会员专享：环节细分与核心逻辑</sub>
     </td>
@@ -115,44 +121,44 @@
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/14-economic-calendar.jpg" alt="盘中五档资金回放与关键拐点时间轴" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/14-economic-calendar.jpg" alt="盘中五档资金回放与关键拐点时间轴" width="155" /><br />
       <b>⏱️ 盘中资金回放 & 拐点时间轴</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_intraday_flow_replay</code></a><br />回放任意时刻五档资金与翻红拐点</sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/15-finance-news-search.jpg" alt="7x24全球财经快讯星级检索" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/15-finance-news-search.jpg" alt="7x24全球财经快讯星级检索" width="155" /><br />
       <b>📡 7×24 快讯星级检索 & 早报</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>search_finance_news</code></a><br />含 <a href="#mcp-tools"><code>get_daily_market_briefing</code></a></sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/09-sector-flow-trend.jpg" alt="板块连续多日资金趋势" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/09-sector-flow-trend.jpg" alt="板块连续多日资金趋势" width="155" /><br />
       <b>📈 板块多日资金趋势（1/3/5/10日）</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_sector_flow_trend</code></a><br />识别板块是持续吸金还是边拉边撤</sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/10-strong-stock-limit-events.jpg" alt="连板高度分布与强势股池" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/10-strong-stock-limit-events.jpg" alt="连板高度分布与强势股池" width="155" /><br />
       <b>⚡ 连板高度分布 & 封炸板时间轴</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_strong_stock_and_limit_events</code></a><br />强势股池筛选与个股分钟级封板事件</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/11-lookup-stock-sector-themes.jpg" alt="东财板块与细分题材双向穿透" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/11-lookup-stock-sector-themes.jpg" alt="东财板块与细分题材双向穿透" width="155" /><br />
       <b>🔍 板块 ↔ 细分题材双向穿透</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>lookup_stock_and_sector_themes</code></a><br />个股反查题材与东财板块下钻子方向</sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/12-global-sector-radar.jpg" alt="日韩半导体与全球产业行情" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/12-global-sector-radar.jpg" alt="日韩半导体与全球产业行情" width="155" /><br />
       <b>🌏 日韩半导体/存储/全球产业</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_global_sector_radar</code></a><br />日韩核心产业、金属产业与全球宏观</sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/13-domestic-futures-and-gold.jpg" alt="实时黄金金店报价与国内主力期货" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/13-domestic-futures-and-gold.jpg" alt="实时黄金金店报价与国内主力期货" width="155" /><br />
       <b>🥇 实时金价/金店报价 & 主力期货</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_domestic_futures_and_gold</code></a><br />国内外金价、品牌金店与六大期交所</sub>
     </td>
     <td align="center" width="25%">
-      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/16-earnings-calendar.jpg" alt="全球重磅宏观日程与A股财报披露日历" width="185" /><br />
+      <img src="https://raw.githubusercontent.com/kevinke1203/a-share-mcp/main/assets/screenshots/16-earnings-calendar.jpg" alt="全球重磅宏观日程与A股财报披露日历" width="155" /><br />
       <b>📅 宏观财经日程 & A 股财报日历</b><br />
       <sub>映射工具：<a href="#mcp-tools"><code>get_economic_calendar</code></a><br />美联储/CPI 重磅日程与公司财报计划</sub>
     </td>
@@ -221,7 +227,7 @@ claude mcp add a-share-mcp -e MASHANG_RADAR_API_KEY=msr_live_你的密钥 -- npx
 
 ### 方式二：作为 AI Agent Skill 接入（WorkBuddy / Claude Code / Codex / OpenClaw / Antigravity）
 
-如果你使用支持 `SKILL.md` 的智能体，仓库内的 [`skills/mashang-radar`](./skills/mashang-radar) 目录**零第三方 npm 依赖**，克隆后直接拷贝即可生效：
+如果你使用支持 `SKILL.md` 的智能体，仓库内的 [`skills/mashang-radar`](https://github.com/kevinke1203/a-share-mcp/tree/main/skills/mashang-radar) 目录**零第三方 npm 依赖**，克隆后直接拷贝即可生效：
 
 ```bash
 git clone https://github.com/kevinke1203/a-share-mcp.git
@@ -235,9 +241,7 @@ export MASHANG_RADAR_API_KEY="msr_live_你的密钥"
 
 ---
 
-<a id="mcp-tools"></a>
-
-## 🛠️ 内置 18 大财经行情工具 (MCP Tools)
+<h2 id="mcp-tools">🛠️ 内置 18 大财经行情工具 (MCP Tools)</h2>
 
 | 工具名称 | 核心能力说明 | 典型提问示例 |
 | :--- | :--- | :--- |
@@ -298,7 +302,7 @@ npx -y a-share-radar-mcp cli themes --keyword 存储 --sort streakDays
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date&theme=dark" />
       <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date" />
-      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date" width="720" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date" width="660" />
     </picture>
   </a>
 </div>

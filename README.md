@@ -16,13 +16,27 @@
 
 ---
 
-## 💡 零部署直接使用（移动端实时看盘 & 完整产业链图谱）
+## 💡 扫码体验小程序 & 关注公众号（免费领 API Key）
 
-> **不想折腾本地 Node 环境？或者想看实时分钟级分时曲线、完整上下游产业链图谱与全部关联企业？**
->
-> 微信直接搜索小程序 **「马上雷达」** 即可免费体验完整可视化看板！（本开源项目底层高信噪比结构化数据由「马上雷达」官方实时快照网关驱动）
+> **不想折腾本地环境？想看实时分钟级分时曲线、完整上下游产业链图谱与每日盘前早报？**
+> 本开源项目底层高信噪比结构化数据由 **「马上雷达」** 官方实时快照网关驱动，微信扫码即可直达：
 
-<!-- 可放入小程序太阳码图片 assets/miniprogram-qrcode.png 与每日自动刷新的 assets/us-industry-poster.png -->
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="320">
+      <img src="./assets/miniprogram-qrcode.png" alt="马上雷达微信小程序码" width="200" /><br />
+      <b>📱「马上雷达」微信小程序</b><br />
+      <sub>扫码直达「我的」页免费领取专属 API Key<br />解锁实时分时看盘与完整上下游产业链图谱</sub>
+    </td>
+    <td align="center" width="320">
+      <img src="./assets/official-account-qrcode.jpg" alt="马上雷达微信公众号二维码" width="200" /><br />
+      <b>📰「马上雷达」微信公众号</b><br />
+      <sub>扫码关注获取每日盘前跨市场映射早报<br />A 股核心题材异动梳理与新特性更新</sub>
+    </td>
+  </tr>
+</table>
+</div>
 
 ---
 

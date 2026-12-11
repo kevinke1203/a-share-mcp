@@ -1,14 +1,17 @@
 {
   "name": "a-share-radar-mcp",
-  "version": "0.1.3",
-  "description": "📊 A股 & 全球跨市场 AI 量化看盘与复盘 MCP Server / Agent Skill — 实时查询美股映射A股题材、主力资金回放、全天量能预测、连板天梯、龙虎榜、期货金价与产业链图谱（马上雷达开源）",
+  "version": "0.1.4",
+  "description": "📊 A股实时行情、盘中异动选股 & 全球跨市场 AI 量化看盘 MCP Server / Agent Skill — 20大只读工具(readOnlyHint)紧凑省Token输出：个股实时快照与主力资金、盘中选股筛选器、美股映射A股题材、资金回放、连板天梯、龙虎榜、期货金价与产业链图谱（马上雷达开源）",
   "keywords": [
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "a-share",
+    "a-share-realtime",
     "china-stock",
     "stock",
+    "stock-screener",
+    "realtime-quotes",
     "finance",
     "quant",
     "quantitative-finance",
@@ -23,6 +26,8 @@
     "cursor",
     "马上雷达",
     "A股",
+    "实时行情",
+    "量化选股",
     "量化",
     "量化投研",
     "因子分析"

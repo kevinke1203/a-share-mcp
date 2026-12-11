@@ -1,18 +1,24 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { z } from "zod";
+import { z, type ZodRawShape } from "zod";
 import {
   formatEnvelopeForLlm,
+  formatStockTableForLlm,
   MashangRadarClient,
   RadarApiError,
+  type RadarOpenApiEnvelope,
 } from "./client.js";
 
-function toToolResult(title: string, fn: () => Promise<unknown>) {
+function toToolResult<T = Record<string, unknown>>(
+  title: string,
+  fn: () => Promise<RadarOpenApiEnvelope<T>>,
+  formatter: (t: string, env: RadarOpenApiEnvelope<any>) => string = formatEnvelopeForLlm
+) {
   return fn()
-    .then((envelope: any) => ({
+    .then((envelope) => ({
       content: [
         {
           type: "text" as const,
-          text: formatEnvelopeForLlm(title, envelope),
+          text: formatter(title, envelope),
         },
       ],
     }))
@@ -35,12 +41,43 @@ function toToolResult(title: string, fn: () => Promise<unknown>) {
     });
 }
 
+function registerReadOnlyTool<TShape extends ZodRawShape>(
+  server: McpServer,
+  name: string,
+  title: string,
+  description: string,
+  inputSchema: TShape,
+  handler: (args: z.infer<z.ZodObject<TShape>>) => Promise<{
+    isError?: boolean;
+    content: Array<{ type: "text"; text: string }>;
+  }>
+): void {
+  server.registerTool(
+    name,
+    {
+      title,
+      description,
+      inputSchema,
+      annotations: {
+        title,
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
+    },
+    handler as any
+  );
+}
+
 export function registerRadarTools(
   server: McpServer,
   client: MashangRadarClient
 ): void {
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_a_share_overview",
+    "A股大盘全景速览",
     "获取 A 股大盘全景速览：包含上证指数/创业板指、沪深涨跌平家数、两市成交额与放缩量预测、市场情绪分与恐慌指数、融资余额近10日趋势。适合回答“今天A股大盘怎么样/市场情绪如何/放量还是缩量”等问题。",
     {},
     async () =>
@@ -49,8 +86,98 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
+    "get_a_share_realtime_quotes",
+    "A股个股实时行情与主力资金",
+    "【盘中个股实时看盘】批量查询 A 股个股实时快照行情（基于马上雷达分钟级内存快照，毫秒响应）：返回现价、涨跌幅、今开/最高/最低与日内振幅、成交额(亿元)、主力净流入(万元)及净流入占比、归属核心题材。支持传入6位代码（可带 sh/sz/bj 前缀）或中文股票简称，逗号分隔（匿名最多5只、免费Key最多20只、会员最多50只）。",
+    {
+      codes: z
+        .string()
+        .min(1)
+        .describe(
+          "必填：1 个或多个 A 股 6 位代码或股票简称，逗号分隔（如 '300308,002371,600519' 或 '中际旭创,北方华创'）"
+        ),
+    },
+    async ({ codes }) =>
+      toToolResult(
+        "马上雷达 · A股个股实时行情与主力资金",
+        () => client.get("/a-share/stocks/quotes", { codes }),
+        formatStockTableForLlm
+      )
+  );
+
+  registerReadOnlyTool(
+    server,
+    "screen_a_share_realtime_stocks",
+    "A股盘中实时异动选股筛选器",
+    "【盘中实时量化扫描仪】基于马上雷达全题材库 A 股实时行情与主力资金内存快照，按题材、涨跌幅区间、成交额门槛、主力净流入/流出区间进行实时多维筛选与排序。适合回答“筛一下今天成交额超10亿、主力净流入超5000万、涨幅3%~7%的算力/半导体股”等量化扫描需求。",
+    {
+      theme: z
+        .string()
+        .optional()
+        .describe("可选：限定在指定题材名称或题材ID范围内筛选（如 '光模块'、'半导体'、'核电'、'固态电池'）"),
+      minChangePercent: z
+        .number()
+        .optional()
+        .describe("可选：最小涨跌幅(%)，例如 3 表示筛选涨幅 >= 3% 的标的"),
+      maxChangePercent: z
+        .number()
+        .optional()
+        .describe("可选：最大涨跌幅(%)，例如 7 表示筛选涨幅 <= 7% 的半路标的"),
+      minAmountYi: z
+        .number()
+        .min(0)
+        .optional()
+        .describe("可选：最小成交额门槛（单位：亿元），例如 10 表示筛选成交额 >= 10 亿元的高流动性标的"),
+      minMainInflowWan: z
+        .number()
+        .optional()
+        .describe("可选：最小主力净流入（单位：万元），例如 5000 表示主力净流入 >= 5000 万元"),
+      maxMainInflowWan: z
+        .number()
+        .optional()
+        .describe("可选：最大主力净流入（单位：万元），传负数如 -5000 可筛选主力大额砸盘流出标的"),
+      excludeSuspended: z
+        .boolean()
+        .default(true)
+        .describe("是否排除停牌股票（默认 true）"),
+      sortBy: z
+        .enum([
+          "changePercent",
+          "amountYi",
+          "mainNetInflow",
+          "mainNetInflowRatio",
+          "amplitudePercent",
+        ])
+        .default("changePercent")
+        .describe(
+          "排序维度：changePercent(涨跌幅)、amountYi(成交额)、mainNetInflow(主力净流入额)、mainNetInflowRatio(主力净流入占比)、amplitudePercent(日内振幅)"
+        ),
+      sortOrder: z
+        .enum(["desc", "asc"])
+        .default("desc")
+        .describe("排序方向：desc(降序，默认) 或 asc(升序)"),
+      limit: z
+        .number()
+        .int()
+        .min(1)
+        .max(30)
+        .default(15)
+        .describe("返回条数上限（匿名上限10、免费Key上限20、会员上限30，默认15）"),
+    },
+    async (params) =>
+      toToolResult(
+        "马上雷达 · A股盘中实时异动筛选结果",
+        () => client.get("/a-share/stocks/screener", params),
+        formatStockTableForLlm
+      )
+  );
+
+  registerReadOnlyTool(
+    server,
     "get_limit_up_ladder",
+    "A股连板天梯与涨停复盘",
     "获取 A 股涨停复盘与连板天梯：包含最高连板高度、各连板梯队晋级股、炸板/跌停统计、晋级率、涨停突破60日/历史新高股，以及近 N 个交易日连板情绪周期。适合短线打板与情绪周期复盘。",
     {
       historyDays: z
@@ -74,8 +201,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_sector_fund_flow",
+    "A股板块主力资金雷达",
     "获取 A 股板块资金雷达：包含东方财富主力净流入/净流出前列的板块、小单资金动向，以及同花顺行业资金流榜单。适合判断当日主线资金进攻与退潮方向。",
     {
       period: z
@@ -96,8 +225,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_dragon_tiger_board",
+    "游资席位与机构龙虎榜",
     "获取 A 股龙虎榜与知名游资/机构席位动向：查看章盟主、陈小群、呼家楼、拉萨天团等知名游资及机构席位当日或指定交易日的净买入/卖出标的。",
     {
       date: z
@@ -112,8 +243,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_global_sector_radar",
+    "全球跨市场产业雷达",
     "获取全球跨市场产业行情雷达：覆盖美股细分产业（含夜盘/盘前/盘中/盘后状态、连涨连跌天数、领涨代表股）、日韩核心产业、有色/贵金属产业及全球宏观指标（VXX恐慌期货、美债、汇率等）。",
     {
       market: z
@@ -129,8 +262,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_us_to_ashare_mapping",
+    "美股产业异动映射A股题材",
     "【跨市场王牌工具】查询美股产业异动对应的 A 股题材映射：不传 sector 时自动挑选隔夜/当前涨跌幅最大的美股核心产业，返回美股产业涨幅及映射关联的 A 股题材实时涨跌幅、主力资金流与前3家代表股。适合盘前制定 A 股映射盯盘策略。",
     {
       sector: z
@@ -153,8 +288,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "search_hot_themes",
+    "A股热门题材排行榜与多维检索",
     "检索 A 股热门题材涨幅榜、连涨榜或按大类/关键词搜索题材与成分股：支持按题材大类（category）、热度筛选器（filter）、涨跌幅或连涨天数排序，返回题材实时涨跌幅、连涨天数、主力净流入及前3家代表企业摘要。",
     {
       keyword: z
@@ -198,8 +335,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_daily_market_briefing",
+    "每日盘前早报与全球快讯",
     "获取马上雷达最新发布的每日盘前早报与全球 7x24 实时重要财经快讯。适合早晨开盘前 3 分钟快速掌握隔夜宏观事件、行业催化与政策动向。",
     {
       newsLimit: z
@@ -216,8 +355,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_economic_calendar",
+    "全球宏观财经日历与A股财报计划",
     "获取全球重磅宏观财经日历（CPI/非农/美联储议息/PMI等）与 A 股公司财报披露计划（需配置马上雷达免费或会员 API Key）。适合回答“本周有哪些重要宏观事件或财报避雷/催化”等问题。",
     {
       startDate: z
@@ -251,8 +392,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_domestic_futures_and_gold",
+    "国内主力期货与实时金价",
     "获取国内六大期货交易所主力合约实时行情（沪金/沪银/沪铜/碳酸锂/多晶硅/原油/螺纹钢/铁矿石/股指/国债期货等）及实时黄金价格（黄金9999、品牌金饰、银行金条、黄金回收价）。适合周期股、大宗商品与贵金属映射分析。",
     {
       exchange: z
@@ -280,8 +423,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_sector_flow_trend",
+    "板块多日连续资金流趋势",
     "获取 A 股板块连续多日主力资金流向趋势与盘后板块日度资金排行：支持直接输入中文板块名称（如“半导体”、“光学光电子”）或 BK 代码，查看最近 N 个交易日主力/超大单/大单/小单是连续吸金还是边拉边撤。",
     {
       sector: z
@@ -318,8 +463,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_strong_stock_and_limit_events",
+    "强势股池与封炸板时间轴",
     "获取 A 股强势股池（高换手/新高/连板断板反包候选池）以及指定个股当日涨停封板、炸板开板、回封的精确分钟级时间轴。适合超短线龙头分歧与封单质量诊断。",
     {
       code: z
@@ -345,8 +492,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "lookup_stock_and_sector_themes",
+    "个股与板块题材归属穿透",
     "个股反查所属题材 & 东财板块↔马上雷达细分题材双向穿透：输入任意 A 股股票代码/股票名称（如“300308”或“中际旭创”）或东财板块名称/BK代码（如“光学光电子”），一键定位其归属的全部细分题材、实时涨跌幅与交叉印证板块。",
     {
       query: z
@@ -360,8 +509,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_theme_supply_chain_atlas",
+    "题材上下游产业链图谱拆解",
     "【雷达会员高阶工具】拆解单个题材的完整上下游产业链图谱（上游材料/设备 → 中游制造/封装 → 下游终端应用各细分环节节点、核心逻辑与关联企业实时行情）。若当前为免费版 API Key，将返回产业链大环节目录预览与会员解锁指引。",
     {
       theme: z
@@ -375,8 +526,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_full_market_review",
+    "全维市场复盘聚合报告",
     "【盘后/盘中复盘王牌】一键拉取小程序「复盘」Tab 同款全维聚合数据包（仅消耗1次额度）：包含指数与涨跌比、近15日两市量能趋势、当日4~5星重磅热点快讯、涨停梯队与高度周期、近N日行业涨跌幅热力矩阵、同花顺多周期(当日/3/5/10/20日)行业资金、盘中量能与主力资金关键拐点时间轴、龙虎榜上榜原因聚合，以及下一交易日重磅宏观日程。",
     {
       industryPeriod: z
@@ -397,8 +550,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_intraday_flow_replay",
+    "盘中五档资金回放与拐点时间轴",
     "【盘中资金回放与拐点时间轴】回放当日盘中任意时刻（如 '10:30'）的行业/概念五档资金（主力/超大单/大单/中单/小单）流入流出排行，并自动提取全天开盘、成交最活跃时段、主力资金由正转负/由负翻红拐点及高低点时间轴。适合回答“上午10:30跳水那波谁在砸盘/今天主力资金几点翻红”等问题。",
     {
       at: z
@@ -427,8 +582,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "get_us_session_and_intraday",
+    "美股四时段行情与产业日内走势",
     "【美股四时段盯盘】精准切换查询美股 夜盘(OVERNIGHT) / 盘前(PRE_OPEN) / 常规盘中(TRADING) / 盘后(AFTER_HOURS) 独立产业行情看板，并支持传入特定美股细分产业（如“光通信”、“存储”、“PCB”）获取其5分钟级日内高低点曲线摘要及关联 A 股映射题材。适合白天 A 股盘中紧盯美股夜盘异动、傍晚盯美股盘前催化。",
     {
       session: z
@@ -451,8 +608,10 @@ export function registerRadarTools(
       )
   );
 
-  server.tool(
+  registerReadOnlyTool(
+    server,
     "search_finance_news",
+    "7×24 全球财经快讯星级检索",
     "【7×24 全球财经快讯检索】按星级重要度（1~5星，4~5星为重磅市场催化）与关键词（如“降准”、“关税”、“英伟达”、“算力”、“重组”）在全量实时财经快讯池中精准过滤检索，包含关联市场标的涨跌快照。",
     {
       keyword: z

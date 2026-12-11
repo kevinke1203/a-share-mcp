@@ -115,6 +115,16 @@ description: A 股与全球跨市场 AI 量化看盘与复盘技能：实时查�
     node scripts/radar-cli.mjs news --importance 4 --keyword 算力
     ```
 
+19. **A 股个股批量实时行情与主力资金快照**（支持 6 位代码或中文简称，逗号分隔）：
+    ```bash
+    node scripts/radar-cli.mjs quotes --codes 300308,002371,600519
+    ```
+
+20. **A 股盘中实时异动量化筛选器**（基于全题材库内存快照，零延迟按题材/涨跌幅/成交额/主力净流入筛选）：
+    ```bash
+    node scripts/radar-cli.mjs screener --theme 光模块 --min-change 3 --min-amount 10 --sort mainNetInflow --limit 15
+    ```
+
 ## 回复规范
 
 - **盘前复盘建议组合**：先跑 `briefing` + `mapping --top 5` + `global --market ALL`，按「隔夜核心催化 → 美股映射 A 股题材与代表企业 → 风险提示」结构化输出。

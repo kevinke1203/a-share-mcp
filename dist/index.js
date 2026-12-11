@@ -3,13 +3,13 @@ import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { formatEnvelopeForLlm, MashangRadarClient, RadarApiError, } from "./client.js";
+import { formatEnvelopeForLlm, formatStockTableForLlm, MashangRadarClient, PACKAGE_VERSION, RadarApiError, } from "./client.js";
 import { registerRadarPrompts } from "./prompts.js";
 import { registerRadarTools } from "./tools.js";
 export function createRadarMcpServer(client = new MashangRadarClient()) {
     const server = new McpServer({
         name: "a-share-mcp",
-        version: "0.1.0",
+        version: PACKAGE_VERSION,
     });
     registerRadarTools(server, client);
     registerRadarPrompts(server);
@@ -18,6 +18,8 @@ export function createRadarMcpServer(client = new MashangRadarClient()) {
 async function runCli(args) {
     const subcommand = args[0] || "help";
     const client = new MashangRadarClient();
+    const rawJson = args.includes("--json");
+    const fmtOpt = { rawJson };
     const parseFlag = (flag) => {
         const idx = args.indexOf(flag);
         return idx >= 0 && idx + 1 < args.length ? args[idx + 1] : undefined;
@@ -26,7 +28,29 @@ async function runCli(args) {
         switch (subcommand) {
             case "overview": {
                 const res = await client.get("/a-share/overview");
-                console.log(formatEnvelopeForLlm("马上雷达 · A股大盘全景", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · A股大盘全景", res, fmtOpt));
+                return;
+            }
+            case "quotes": {
+                const codes = parseFlag("--codes") || args[1];
+                const res = await client.get("/a-share/stocks/quotes", { codes });
+                console.log(formatStockTableForLlm("马上雷达 · A股个股实时行情与主力资金", res, fmtOpt));
+                return;
+            }
+            case "screener": {
+                const res = await client.get("/a-share/stocks/screener", {
+                    theme: parseFlag("--theme"),
+                    minChangePercent: parseFlag("--min-change"),
+                    maxChangePercent: parseFlag("--max-change"),
+                    minAmountYi: parseFlag("--min-amount"),
+                    minMainInflowWan: parseFlag("--min-inflow"),
+                    maxMainInflowWan: parseFlag("--max-inflow"),
+                    excludeSuspended: args.includes("--include-suspended") ? "false" : "true",
+                    sortBy: parseFlag("--sort") || "changePercent",
+                    sortOrder: parseFlag("--order") || "desc",
+                    limit: parseFlag("--limit") || "15",
+                });
+                console.log(formatStockTableForLlm("马上雷达 · A股盘中实时异动筛选结果", res, fmtOpt));
                 return;
             }
             case "limit-up": {
@@ -34,7 +58,7 @@ async function runCli(args) {
                     historyDays: parseFlag("--days"),
                     firstBoardLimit: parseFlag("--limit"),
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 连板天梯与涨停复盘", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 连板天梯与涨停复盘", res, fmtOpt));
                 return;
             }
             case "sector-flow": {
@@ -42,20 +66,20 @@ async function runCli(args) {
                     period: parseFlag("--period"),
                     limit: parseFlag("--limit"),
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 板块主力资金流", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 板块主力资金流", res, fmtOpt));
                 return;
             }
             case "dragon-tiger": {
                 const res = await client.get("/a-share/dragon-tiger", {
                     date: parseFlag("--date"),
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 游资与机构龙虎榜", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 游资与机构龙虎榜", res, fmtOpt));
                 return;
             }
             case "global": {
                 const market = parseFlag("--market") || "ALL";
                 const res = await client.get("/global/sectors", { market });
-                console.log(formatEnvelopeForLlm(`马上雷达 · 全球产业雷达 (${market})`, res));
+                console.log(formatEnvelopeForLlm(`马上雷达 · 全球产业雷达 (${market})`, res, fmtOpt));
                 return;
             }
             case "mapping": {
@@ -63,7 +87,7 @@ async function runCli(args) {
                     sector: parseFlag("--sector"),
                     topSectors: parseFlag("--top"),
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 美股产业映射 A 股题材", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 美股产业映射 A 股题材", res, fmtOpt));
                 return;
             }
             case "themes": {
@@ -75,7 +99,7 @@ async function runCli(args) {
                     sortOrder: parseFlag("--order") || "desc",
                     limit: parseFlag("--limit") || "15",
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · A股热门题材榜", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · A股热门题材榜", res, fmtOpt));
                 return;
             }
             case "market-review": {
@@ -83,7 +107,7 @@ async function runCli(args) {
                     industryPeriod: parseFlag("--period") || "INSTANT",
                     dailyDays: parseFlag("--days") || "5",
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 全维市场复盘聚合报告", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 全维市场复盘聚合报告", res, fmtOpt));
                 return;
             }
             case "intraday-flow": {
@@ -93,7 +117,7 @@ async function runCli(args) {
                     metric: parseFlag("--metric") || "main",
                     limit: parseFlag("--limit") || "10",
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 盘中五档资金回放与拐点时间轴", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 盘中五档资金回放与拐点时间轴", res, fmtOpt));
                 return;
             }
             case "us-sessions": {
@@ -102,7 +126,7 @@ async function runCli(args) {
                     sector: parseFlag("--sector"),
                     tradeDate: parseFlag("--date"),
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 美股四时段行情与产业日内分时", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 美股四时段行情与产业日内分时", res, fmtOpt));
                 return;
             }
             case "news": {
@@ -111,14 +135,14 @@ async function runCli(args) {
                     minImportance: parseFlag("--importance") || "3",
                     limit: parseFlag("--limit") || "20",
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 7×24 财经快讯星级检索", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 7×24 财经快讯星级检索", res, fmtOpt));
                 return;
             }
             case "briefing": {
                 const res = await client.get("/briefing/latest", {
                     newsLimit: parseFlag("--limit") || "12",
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 每日早报与全球快讯", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 每日早报与全球快讯", res, fmtOpt));
                 return;
             }
             case "calendar": {
@@ -128,16 +152,16 @@ async function runCli(args) {
                     minImportance: parseFlag("--importance") || "2",
                     limit: parseFlag("--limit") || "40",
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 全球财经日历与财报计划", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 全球财经日历与财报计划", res, fmtOpt));
                 return;
             }
             case "futures-gold": {
                 const res = await client.get("/commodities/futures-and-gold", {
                     exchange: parseFlag("--exchange") || "ALL",
                     keyword: parseFlag("--keyword"),
-                    includeGold: parseFlag("--no-gold") ? "false" : "true",
+                    includeGold: args.includes("--no-gold") ? "false" : "true",
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 国内期货与实时金价", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 国内期货与实时金价", res, fmtOpt));
                 return;
             }
             case "sector-trend": {
@@ -147,7 +171,7 @@ async function runCli(args) {
                     days: parseFlag("--days") || "10",
                     tradeDate: parseFlag("--date"),
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 板块多日连续资金趋势", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 板块多日连续资金趋势", res, fmtOpt));
                 return;
             }
             case "strong-stocks": {
@@ -156,19 +180,19 @@ async function runCli(args) {
                     tradeDate: parseFlag("--date"),
                     poolLimit: parseFlag("--limit") || "20",
                 });
-                console.log(formatEnvelopeForLlm("马上雷达 · 强势股池与封板时间轴", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 强势股池与封板时间轴", res, fmtOpt));
                 return;
             }
             case "lookup": {
                 const query = parseFlag("--query") || args[1];
                 const res = await client.get("/themes/lookup", { query });
-                console.log(formatEnvelopeForLlm("马上雷达 · 个股与板块题材穿透", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 个股与板块题材穿透", res, fmtOpt));
                 return;
             }
             case "atlas": {
                 const theme = parseFlag("--theme") || args[1];
                 const res = await client.get("/themes/atlas", { theme });
-                console.log(formatEnvelopeForLlm("马上雷达 · 题材上下游产业链图谱", res));
+                console.log(formatEnvelopeForLlm("马上雷达 · 题材上下游产业链图谱", res, fmtOpt));
                 return;
             }
             default: {
@@ -179,6 +203,8 @@ async function runCli(args) {
                     "用法：",
                     "  a-share-mcp                         启动标准 MCP Server (stdio)",
                     "  a-share-mcp cli market-review       【复盘王牌】一键全维市场复盘 (--period INSTANT --days 5)",
+                    "  a-share-mcp cli quotes              【实时个股】批量查A股实时行情与主力资金 (--codes 300308,002371)",
+                    "  a-share-mcp cli screener            【实时选股】盘中异动量化筛选 (--theme 光模块 --min-change 3 --min-amount 10 --sort mainNetInflow)",
                     "  a-share-mcp cli intraday-flow       盘中五档资金回放与拐点时间轴 (--at 10:30 --metric main)",
                     "  a-share-mcp cli overview            A股大盘与情绪速览",
                     "  a-share-mcp cli limit-up            A股连板天梯与涨停突破",
@@ -195,7 +221,8 @@ async function runCli(args) {
                     "  a-share-mcp cli atlas               【会员】题材完整产业链上下游拆解 (--theme 光模块)",
                     "  a-share-mcp cli calendar            全球宏观财经日历与A股财报计划 (--start YYYY-MM-DD)",
                     "  a-share-mcp cli briefing            每日盘前早报与最新快讯",
-                    "  a-share-mcp cli news                7×24 财经快讯星级与关键词检索 (--importance 4 --keyword 算力)",
+                    "  a-share-mcp cli news                7×24 财经快讯星级检索 (--importance 4 --keyword 算力)",
+                    "  （任意 cli 子命令可加 --json 输出完整原始 JSON，方便接入 jq/Python 脚本）",
                     "",
                     "免费领取 API Key：微信搜索打开「马上雷达」小程序 → 我的 → AI 盯盘接入（API Key）",
                 ].join("\n"));

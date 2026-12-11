@@ -307,9 +307,9 @@ npx -y a-share-radar-mcp cli themes --keyword 存储 --sort streakDays
 <div align="center">
   <a href="https://star-history.com/#kevinke1203/a-share-mcp&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date" />
-      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date" width="660" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date&theme=dark&v=2" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date&v=2" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=kevinke1203/a-share-mcp&type=Date&v=2" width="660" />
     </picture>
   </a>
 </div>
